@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Creativo | Proyectos y Guías</title>
-  <meta name="description" content="Sitio de ejemplo con diseño adaptable, secciones claras y formulario de contacto." />
+  <title>Sabor &amp; Brasa | Cocina de Autor, Recetas y Juego</title>
+  <meta name="description" content="Recetas de cocina paso a paso, técnicas culinarias, menús de temporada y un minijuego con ritmo musical." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #faf7f2;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border: #e2e8f0;
+      --surface-alt: #f2ece2;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --olive: #3f4f3c;
+      --border: #e5ddd0;
+      --shadow: 0 12px 32px rgba(28, 25, 23, 0.06);
+      --radius: 14px;
     }
 
     * {
@@ -22,230 +29,1804 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
+    h1, h2, h3, .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    /* Navegación */
     header {
-      background-color: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
     }
 
-    .nav-container {
-      max-width: 960px;
+    .nav-wrap {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      flex-wrap: wrap;
     }
 
     .brand {
+      font-size: 1.45rem;
       font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
+      letter-spacing: -0.02em;
     }
 
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    nav a:hover {
+    .brand span {
       color: var(--accent);
     }
 
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem;
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--text);
+      color: #fff;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      transition: background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero */
     .hero {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-bottom: 2rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
     }
 
     .hero h1 {
-      font-size: 2rem;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
+      font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 65ch;
-      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      max-width: 52ch;
+      margin-bottom: 1.9rem;
     }
 
-    .btn {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #ffffff;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
       border: none;
-      border-radius: 8px;
-      padding: 0.7rem 1.2rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .btn:hover {
-      background-color: var(--accent-hover);
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
     }
 
-    .grid {
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.82rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 5;
+      background: var(--surface-alt);
+    }
+
+    .hero-media img {
+      height: 100%;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.05rem;
+    }
+
+    .hero-badge span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Barra de métricas */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Secciones */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
       margin-bottom: 2rem;
     }
 
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
     }
 
-    .card h2 {
-      font-size: 1.15rem;
+    .section-head p {
+      color: var(--muted);
+      max-width: 54ch;
+      margin-top: 0.4rem;
+    }
+
+    /* Controles de filtro y búsqueda */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    .search-input {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.9rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Cuadrícula de recetas */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-img-wrap {
+      position: relative;
+      height: 220px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .recipe-img-wrap img {
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .recipe-card:hover .recipe-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .recipe-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .recipe-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .recipe-body h3 {
+      font-size: 1.28rem;
       margin-bottom: 0.5rem;
     }
 
-    .card p {
+    .recipe-body p {
+      font-size: 0.92rem;
       color: var(--muted);
-      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
     }
 
-    .contact-box {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .recipe-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .recipe-link:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    /* Sección de técnicas / pilares */
+    .pillars {
+      background: var(--olive);
+      color: #f8f5f0;
+    }
+
+    .pillars .section-head p {
+      color: rgba(248, 245, 240, 0.78);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .pillar-num {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.6rem;
+      color: #f0c27b;
+      margin-bottom: 0.65rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: rgba(248, 245, 240, 0.82);
+    }
+
+    /* Minijuego con música */
+    .game-section {
+      background: #141210;
+      color: #faf7f2;
+    }
+
+    .game-section .section-head p {
+      color: #d6cfc4;
+    }
+
+    .game-panel {
+      background: #1f1b18;
+      border: 1px solid #362f29;
+      border-radius: 20px;
       padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .contact-box h2 {
-      margin-bottom: 0.5rem;
-    }
-
-    .contact-box p {
-      color: var(--muted);
+    .game-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
       margin-bottom: 1rem;
     }
 
-    .form-row {
+    .hud-group {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.75rem;
+    }
+
+    .hud-pill {
+      background: #2b2520;
+      border: 1px solid #3f362f;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .music-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      background: #2b2520;
+      border: 1px solid #3f362f;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .music-bar select,
+    .music-bar button {
+      background: #3d342c;
+      color: #fff;
+      border: 1px solid #574a3e;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .music-bar button.playing {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #362f29;
+      background: #120f0d;
+    }
+
+    canvas#chef-game {
+      display: block;
+      width: 100%;
+      height: 410px;
+      touch-action: none;
+    }
+
+    .game-controls-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lane-buttons {
+      display: flex;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    input[type="email"] {
-      flex: 1 1 240px;
-      padding: 0.7rem 0.9rem;
+    .lane-btn {
+      background: #2b2520;
+      color: #faf7f2;
+      border: 1px solid #4a3f35;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lane-btn:active,
+    .lane-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .game-note {
+      font-size: 0.82rem;
+      color: #b8afa4;
+    }
+
+    /* Newsletter */
+    .newsletter-box {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
     }
 
-    #mensaje-estado {
-      margin-top: 0.75rem;
-      font-size: 0.9rem;
-      color: #15803d;
-      min-height: 1.2em;
+    .newsletter-box h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 0.65rem;
     }
 
-    footer {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1.5rem;
+    .newsletter-box p {
       color: var(--muted);
-      font-size: 0.875rem;
+      max-width: 50ch;
+      margin: 0 auto 1.6rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1 1 260px;
+      padding: 0.85rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--accent);
+    }
+
+    #form-status {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--olive);
+      font-weight: 500;
+      min-height: 1.3em;
+    }
+
+    /* Footer */
+    footer {
       border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Modal de receta */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      position: relative;
+      height: 240px;
+      background: var(--surface-alt);
+    }
+
+    .modal-header img {
+      height: 100%;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-content {
+      padding: 1.8rem;
+    }
+
+    .modal-content h3 {
+      font-size: 1.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-lists {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 1.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .modal-lists h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-lists ul,
+    .modal-lists ol {
+      padding-left: 1.2rem;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .modal-lists li {
+      margin-bottom: 0.45rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2rem;
+      }
+
+      .hero-media {
+        aspect-ratio: 16 / 10;
+      }
+
+      .stats-inner {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .modal-lists {
+        grid-template-columns: 1fr;
+      }
+
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      canvas#chef-game {
+        height: 350px;
+      }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="nav-container">
-      <a class="brand" href="#">Estudio Creativo</a>
+    <div class="nav-wrap">
+      <a href="#" class="brand">Sabor <span>&amp;</span> Brasa</a>
       <nav aria-label="Navegación principal">
-        <a href="#servicios">Qué hacemos</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#recetas">Recetas</a>
+        <a href="#tecnicas">Técnicas</a>
+        <a href="#juego">Juego</a>
+        <a href="#boletin" class="nav-cta">Suscribirse</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <h1>Tu espacio en internet, claro y listo para crecer</h1>
-      <p>
-        Edita este texto para contar qué ofreces, qué problema resuelves o de qué trata tu proyecto.
-        Un mensaje directo ayuda tanto a tus visitantes como a los motores de búsqueda.
-      </p>
-      <a class="btn" href="#contacto">Recibir novedades</a>
-    </section>
+      <div>
+        <p class="eyebrow">Cocina de temporada · 12 recetas · Minijuego</p>
+        <h1>El arte de cocinar <em>bien</em> con ingredientes honestos.</h1>
+        <p>
+          Explora recetas de cocina internacional, desayunos, entradas, postres y bebidas,
+          y pon a prueba tus reflejos en nuestro minijuego con ritmo musical.
+        </p>
+        <div class="hero-actions">
+          <a href="#recetas" class="btn-primary">Explorar 12 recetas</a>
+          <a href="#juego" class="btn-outline">Jugar Chef Rush</a>
+        </div>
+      </div>
 
-    <section id="servicios" class="grid">
-      <article class="card">
-        <h2>Enfoque claro</h2>
-        <p>Explica en pocas líneas tu propuesta principal sin rodeos ni relleno.</p>
-      </article>
-      <article class="card">
-        <h2>Adaptable a móviles</h2>
-        <p>El diseño se ajusta automáticamente al ancho de celulares, tabletas y computadoras.</p>
-      </article>
-      <article class="card">
-        <h2>Lista para publicar</h2>
-        <p>Con un solo archivo <code>index.html</code> ya puedes subirla a un hosting gratuito.</p>
-      </article>
-    </section>
-
-    <section id="contacto" class="contact-box">
-      <h2>Déjanos tu correo</h2>
-      <p>Ejemplo interactivo con JavaScript para validar el correo y mostrar una confirmación.</p>
-      <form id="formulario-correo" class="form-row">
-        <input
-          type="email"
-          id="correo"
-          name="correo"
-          placeholder="tu@correo.com"
-          required
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+          alt="Mesa con platos recién preparados y hierbas frescas"
         />
-        <button type="submit" class="btn">Enviar</button>
-      </form>
-      <p id="mensaje-estado" role="status" aria-live="polite"></p>
+        <div class="hero-badge">
+          <div>
+            <strong>Nueva carta ampliada</strong>
+            <span>12 recetas + minijuego musical</span>
+          </div>
+          <span>2026</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat">
+          <strong>12</strong>
+          <span>Recetas variadas y probadas</span>
+        </div>
+        <div class="stat">
+          <strong>5</strong>
+          <span>Categorías culinarias</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Interactivo en tu navegador</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="recetas" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Recetario ampliado</p>
+          <h2>Variedad de cocina para todo el día</h2>
+          <p>Filtra por categoría o busca por plato o ingrediente para ver ingredientes y pasos.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filtrar recetas por categoría">
+          <button class="filter-btn active" data-filter="todas">Todas (12)</button>
+          <button class="filter-btn" data-filter="principales">Platos fuertes</button>
+          <button class="filter-btn" data-filter="entradas">Entradas</button>
+          <button class="filter-btn" data-filter="desayunos">Desayunos</button>
+          <button class="filter-btn" data-filter="postres">Postres</button>
+          <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+        </div>
+        <input
+          type="search"
+          id="buscador"
+          class="search-input"
+          placeholder="Buscar receta o ingrediente..."
+          aria-label="Buscar receta o ingrediente"
+        />
+      </div>
+
+      <div id="grid-recetas" class="recipe-grid"></div>
+    </section>
+
+    <section id="tecnicas" class="pillars">
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="color: #f0c27b;">Fundamentos</p>
+            <h2>Tres reglas de oro en la cocina</h2>
+            <p>Dominar la técnica te da libertad para improvisar sin depender siempre de una receta.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Mise en place</h3>
+            <p>Corta, mide y organiza todos los ingredientes antes de encender el fuego. Cocinarás con calma y evitarás que algo se queme.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Control del calor</h3>
+            <p>Aprende cuándo sellar a fuego alto para lograr costra dorada y cuándo bajar al mínimo para concentrar sabores.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Balance de sabor</h3>
+            <p>Un buen plato equilibra sal, grasa, acidez y dulzor. Unas gotas de limón o vinagre al final transforman por completo una salsa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="juego" class="game-section">
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="color: #f0c27b;">Minijuego + Beat</p>
+            <h2>Chef Rush: atrapa ingredientes frescos</h2>
+            <p>
+              Mueve tu sartén por los 3 carriles para atrapar ingredientes buenos y sumar combo;
+              evita los ingredientes quemados. Incluye beat sintetizado original inspirado en el estilo Ritorukai.
+            </p>
+          </div>
+        </div>
+
+        <div class="game-panel">
+          <div class="game-top">
+            <div class="hud-group">
+              <div class="hud-pill">Puntos: <strong id="hud-score">0</strong></div>
+              <div class="hud-pill">Récord: <strong id="hud-best">0</strong></div>
+              <div class="hud-pill">Combo: <strong id="hud-combo">x1</strong></div>
+              <div class="hud-pill">Vidas: <strong id="hud-lives">3</strong></div>
+            </div>
+
+            <div class="music-bar">
+              <span>Beat estilo Ritorukai:</span>
+              <select id="beat-preset" aria-label="Elegir beat musical">
+                <option value="trap-dark">Beat 1 · Trap Nocturno (92 BPM)</option>
+                <option value="synth-bounce">Beat 2 · Synth Bounce (104 BPM)</option>
+              </select>
+              <button id="music-toggle" type="button">▶ Música OFF</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="chef-game" width="900" height="410"></canvas>
+          </div>
+
+          <div class="game-controls-row">
+            <div class="lane-buttons">
+              <button type="button" class="lane-btn" id="btn-left">◀ Izquierda (A / ←)</button>
+              <button type="button" class="lane-btn" id="btn-right">Derecha (D / →) ▶</button>
+              <button type="button" class="btn-primary" id="btn-start-game">Iniciar / Reiniciar partida</button>
+            </div>
+            <p class="game-note">
+              También puedes tocar o hacer clic sobre los carriles del juego. (Beat sintetizado original en Web Audio API).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boletin" class="section">
+      <div class="newsletter-box">
+        <p class="eyebrow">Cada domingo</p>
+        <h2>Recibe un menú semanal en tu correo</h2>
+        <p>Cinco ideas prácticas de comida, lista de compras organizada y un truco de técnica culinaria.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input
+            type="email"
+            id="email-input"
+            placeholder="tu@correo.com"
+            required
+          />
+          <button type="submit" class="btn-primary">Unirme gratis</button>
+        </form>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="anio"></span> Estudio Creativo. Todos los derechos reservados.</p>
+    <div class="footer-inner">
+      <div class="brand">Sabor <span>&amp;</span> Brasa</div>
+      <p>&copy; <span id="year"></span> Sabor &amp; Brasa. Hecho con pasión por la buena cocina.</p>
+    </div>
   </footer>
 
+  <!-- Modal para ver la receta completa -->
+  <div id="recipe-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <img id="modal-img" src="" alt="" />
+        <button id="modal-close" class="modal-close" aria-label="Cerrar receta">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p id="modal-meta" class="eyebrow"></p>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" style="color: var(--muted);"></p>
+        <div class="modal-lists">
+          <div>
+            <h4>Ingredientes</h4>
+            <ul id="modal-ingredients"></ul>
+          </div>
+          <div>
+            <h4>Preparación</h4>
+            <ol id="modal-steps"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    document.getElementById("anio").textContent = new Date().getFullYear();
+    const recetas = [
+      {
+        id: 1,
+        titulo: "Pasta cremosa al limón y albahaca",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "25 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Salsa sedosa hecha con el agua de cocción, mantequilla, parmesano y ralladura de limón.",
+        ingredientes: [
+          "250 g de pasta larga (fetuccini o espagueti)",
+          "1 limón grande (ralladura y jugo)",
+          "60 g de queso parmesano recién rallado",
+          "40 g de mantequilla sin sal",
+          "1 diente de ajo laminado",
+          "Hojas de albahaca fresca, sal y pimienta"
+        ],
+        pasos: [
+          "Cuece la pasta en agua abundante con sal hasta que esté al dente. Reserva una taza del agua de cocción.",
+          "En una sartén amplia derrite la mantequilla a fuego bajo y dora suavemente el ajo con la ralladura de limón.",
+          "Pasa la pasta directamente a la sartén con media taza del agua caliente y mezcla con energía.",
+          "Retira del fuego, añade el parmesano poco a poco y el jugo de limón hasta formar una crema brillante.",
+          "Sirve al momento con albahaca fresca y pimienta negra recién molida."
+        ]
+      },
+      {
+        id: 2,
+        titulo: "Tacos de salmón sellado con mango",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "20 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Contraste perfecto entre pescado jugoso con costra especiada y salsa fresca de mango y chile.",
+        ingredientes: [
+          "400 g de lomo de salmón en cubos",
+          "1 mango maduro en cuadritos",
+          "1/2 cebolla morada picada fina",
+          "1 cucharadita de páprika y comino",
+          "Tortillas de maíz calientes",
+          "Cilantro, jugo de limón y sal"
+        ],
+        pasos: [
+          "Mezcla el mango, la cebolla, el cilantro, sal y jugo de limón para hacer una salsa fresca.",
+          "Sazona los cubos de salmón con sal, pimienta, páprika y comino.",
+          "Sella el salmón en sartén bien caliente con un hilo de aceite durante 2 minutos por lado.",
+          "Arma los tacos en tortillas calientes y corona con la salsa de mango."
+        ]
+      },
+      {
+        id: 3,
+        titulo: "Ramen casero con huevo marinado",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "40 min",
+        dificultad: "Media",
+        imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Caldo aromático de jengibre, ajo y soya con fideos, setas salteadas y huevo de yema cremosa.",
+        ingredientes: [
+          "200 g de fideos para ramen",
+          "900 ml de caldo de pollo o verduras",
+          "2 huevos, 3 cdas de salsa de soya y 1 cda de mirin",
+          "150 g de setas shiitake o champiñones",
+          "1 trozo de jengibre fresco y 2 dientes de ajo",
+          "Cebollín picado y aceite de ajonjolí"
+        ],
+        pasos: [
+          "Cuece los huevos 6 minutos y medio en agua hirviendo, pásalos a agua helada, pela y marina en soya y mirin.",
+          "Sofrie el ajo y el jengibre rallado con un poco de aceite, vierte el caldo y deja hervir suavemente 15 minutos.",
+          "Saltea las setas en otra sartén y cuece los fideos aparte.",
+          "Sirve los fideos en un tazón con el caldo caliente, las setas, el huevo partido a la mitad y cebollín."
+        ]
+      },
+      {
+        id: 4,
+        titulo: "Curry verde de pollo y coco",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "30 min",
+        dificultad: "Media",
+        imagen: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Guiso cremoso y perfumado con leche de coco, pimiento, espinaca y arroz jazmín.",
+        ingredientes: [
+          "450 g de pechuga o muslo de pollo en trozos",
+          "400 ml de leche de coco",
+          "2 cucharadas de pasta de curry verde",
+          "1 pimiento rojo en tiras y 1 taza de espinaca",
+          "Arroz cocido para acompañar",
+          "Lima fresca y cilantro"
+        ],
+        pasos: [
+          "Tuesta ligeramente la pasta de curry en una sartén con un chorrito de aceite durante 1 minuto.",
+          "Agrega el pollo y séllalo por todos lados.",
+          "Vierte la leche de coco y el pimiento, cocina a fuego medio 12 minutos hasta que el pollo esté tierno.",
+          "Incorpora la espinaca y un toque de jugo de lima al final; sirve sobre arroz caliente."
+        ]
+      },
+      {
+        id: 5,
+        titulo: "Bruschetta de tomate asado y burrata",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "18 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Pan rústico crujiente con tomates cherry caramelizados, ajo suave y burrata cremosa.",
+        ingredientes: [
+          "4 rebanadas gruesas de pan de masa madre",
+          "250 g de tomates cherry",
+          "1 bola de burrata fresca",
+          "Aceite de oliva extra virgen",
+          "Orégano seco, sal en escamas y albahaca"
+        ],
+        pasos: [
+          "Saltea o rostiza los tomates cherry con aceite de oliva, sal y orégano hasta que revienten ligeramente.",
+          "Tuesta las rebanadas de pan en sartén o plancha hasta que queden doradas y crujientes.",
+          "Reparte la burrata abierta sobre cada pan, añade los tomates tibios y termina con albahaca y aceite de oliva."
+        ]
+      },
+      {
+        id: 6,
+        titulo: "Ensalada tibia de hongos y aderezo cítrico",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "20 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Mezcla de hojas verdes, champiñones dorados al tomillo, nuez tostada y vinagreta ligera.",
+        ingredientes: [
+          "250 g de champiñones o portobellos rebanados",
+          "150 g de mix de lechugas o espinaca",
+          "40 g de nueces troceadas",
+          "2 cdas de aceite de oliva y 1 cda de vinagre balsámico",
+          "1 cdita de mostaza Dijon y miel"
+        ],
+        pasos: [
+          "Dora los hongos en sartén caliente sin amontonarlos para que no suelten agua.",
+          "Emulsiona el aceite, vinagre, mostaza, miel, sal y pimienta en un frasco pequeño.",
+          "Sirve los hongos tibios sobre las hojas verdes, añade las nueces tostadas y baña con la vinagreta."
+        ]
+      },
+      {
+        id: 7,
+        titulo: "Ceviche fresco de camarón y cítricos",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "22 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Camarones cocidos al punto con jugo de limón y naranja, pepino crujiente, aguacate y cilantro.",
+        ingredientes: [
+          "350 g de camarón limpio y cocido",
+          "Jugo de 5 limones y 1/2 naranja",
+          "1/2 pepino sin semillas en cubos",
+          "1/4 de cebolla morada fileteada",
+          "1 aguacate en cubos, cilantro y sal"
+        ],
+        pasos: [
+          "Mezcla los camarones con el jugo de limón y naranja, sal y pimienta durante 10 minutos en refrigeración.",
+          "Agrega el pepino, la cebolla morada y el cilantro picado.",
+          "Incorpora el aguacate con cuidado justo antes de servir acompañado de tostadas."
+        ]
+      },
+      {
+        id: 8,
+        titulo: "Tostadas de aguacate, huevo poché y sésamo",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "15 min",
+        dificultad: "Media",
+        imagen: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Desayuno nutritivo y rápido con pan tostado, aguacate machacado con limón y huevo de yema líquida.",
+        ingredientes: [
+          "2 rebanadas de pan integral o de masa madre",
+          "1 aguacate maduro",
+          "2 huevos frescos",
+          "1 cucharadita de semillas de ajonjolí",
+          "Jugo de medio limón, sal y hojuelas de chile"
+        ],
+        pasos: [
+          "Machaca el aguacate con unas gotas de limón, sal y pimienta; unta sobre el pan tostado.",
+          "Escalfa los huevos en agua caliente a punto de hervor suave durante 3 minutos y retira con espumadera.",
+          "Coloca un huevo sobre cada tostada y espolvorea ajonjolí y hojuelas de chile."
+        ]
+      },
+      {
+        id: 9,
+        titulo: "Hot cakes esponjosos de avena y plátano",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "20 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Suaves por dentro y dorados por fuera, endulzados naturalmente con plátano maduro y canela.",
+        ingredientes: [
+          "1 plátano maduro",
+          "1 taza de hojuelas de avena",
+          "1 huevo y 1/3 de taza de leche",
+          "1 cucharadita de polvo para hornear y 1/2 de canela",
+          "Frutos rojos y miel al gusto para servir"
+        ],
+        pasos: [
+          "Licúa la avena, el plátano, el huevo, la leche, el polvo para hornear y la canela hasta obtener una mezcla homogénea.",
+          "Calienta una sartén antiadherente a fuego medio-bajo con una pizca de mantequilla o aceite.",
+          "Vierte porciones pequeñas, cocina hasta ver burbujas en la superficie y voltea 1 minuto más."
+        ]
+      },
+      {
+        id: 10,
+        titulo: "Tarta vasca de queso horneada",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "45 min",
+        dificultad: "Media",
+        imagen: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Exterior caramelizado intenso y centro ultra cremoso con solo cinco ingredientes básicos.",
+        ingredientes: [
+          "500 g de queso crema a temperatura ambiente",
+          "170 g de azúcar",
+          "3 huevos grandes",
+          "250 ml de crema para batir",
+          "15 g de harina de trigo y 1 pizca de sal"
+        ],
+        pasos: [
+          "Precalienta el horno a 210 °C y forra un molde redondo con papel encerado.",
+          "Bate el queso crema con el azúcar hasta integrar sin grumos. Añade los huevos uno a uno.",
+          "Incorpora la crema, la sal y la harina tamizada mezclando suavemente.",
+          "Hornea de 30 a 35 minutos hasta que la superficie esté bien dorada y el centro aún tiemble ligeramente.",
+          "Deja enfriar a temperatura ambiente antes de refrigerar y desmoldar."
+        ]
+      },
+      {
+        id: 11,
+        titulo: "Mousse intenso de chocolate oscuro",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "15 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Textura aireada y sabor profundo a cacao, ideal para servir en copas con un toque de sal de mar.",
+        ingredientes: [
+          "180 g de chocolate oscuro (70% cacao)",
+          "3 huevos separados (claras y yemas)",
+          "2 cdas de azúcar",
+          "150 ml de crema para batir fría",
+          "Una pizca de sal en escamas"
+        ],
+        pasos: [
+          "Derrite el chocolate a baño María y deja templar ligeramente antes de mezclar con las yemas.",
+          "Bate la crema hasta que forme picos suaves e intégrala con movimientos envolventes.",
+          "Bate las claras con el azúcar a punto de nieve e incorpóralas suavemente para mantener el aire.",
+          "Reparte en copas, refrigera al menos 2 horas y termina con una pizca de sal en escamas."
+        ]
+      },
+      {
+        id: 12,
+        titulo: "Limonada refrescante de menta y jengibre",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Bebida fría y chispeante con limón recién exprimido, hojas de menta fresca y un toque picante de jengibre.",
+        ingredientes: [
+          "4 limones (jugo recién exprimido)",
+          "750 ml de agua fría o agua mineral con gas",
+          "15 hojas de menta fresca",
+          "1 cucharadita de jengibre fresco rallado",
+          "2 a 3 cucharadas de azúcar o miel al gusto y hielo"
+        ],
+        pasos: [
+          "Machaca suavemente la menta con el azúcar y el jengibre en el fondo de una jarra para liberar aromas.",
+          "Añade el jugo de limón y revuelve hasta disolver el azúcar.",
+          "Agrega el agua fría y abundante hielo; decora con rodajas de limón y menta."
+        ]
+      }
+    ];
 
-    const form = document.getElementById("formulario-correo");
-    const inputCorreo = document.getElementById("correo");
-    const estado = document.getElementById("mensaje-estado");
+    const grid = document.getElementById("grid-recetas");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const buscador = document.getElementById("buscador");
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      estado.textContent = `Listo: registramos "${inputCorreo.value}" como prueba en el navegador.`;
+    const modal = document.getElementById("recipe-modal");
+    const modalClose = document.getElementById("modal-close");
+
+    let categoriaActual = "todas";
+
+    function renderRecetas() {
+      const texto = buscador.value.trim().toLowerCase();
+      const filtradas = recetas.filter((r) => {
+        const coincideCat = categoriaActual === "todas" || r.categoria === categoriaActual;
+        const coincideTexto =
+          r.titulo.toLowerCase().includes(texto) ||
+          r.descripcion.toLowerCase().includes(texto) ||
+          r.etiqueta.toLowerCase().includes(texto) ||
+          r.ingredientes.some((i) => i.toLowerCase().includes(texto));
+        return coincideCat && coincideTexto;
+      });
+
+      if (filtradas.length === 0) {
+        grid.innerHTML = `<p style="color: var(--muted);">No encontramos recetas con ese filtro. Prueba otra palabra clave.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtradas
+        .map(
+          (r) => `
+          <article class="recipe-card">
+            <div class="recipe-img-wrap">
+              <img src="${r.imagen}" alt="${r.titulo}" loading="lazy" />
+              <span class="tag">${r.etiqueta}</span>
+            </div>
+            <div class="recipe-body">
+              <div class="recipe-meta">
+                <span>⏱ ${r.tiempo}</span>
+                <span>· ${r.dificultad}</span>
+              </div>
+              <h3>${r.titulo}</h3>
+              <p>${r.descripcion}</p>
+              <button class="recipe-link" data-id="${r.id}">Ver receta completa →</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll(".recipe-link").forEach((btn) => {
+        btn.addEventListener("click", () => abrirModal(Number(btn.dataset.id)));
+      });
+    }
+
+    function abrirModal(id) {
+      const receta = recetas.find((r) => r.id === id);
+      if (!receta) return;
+
+      document.getElementById("modal-img").src = receta.imagen;
+      document.getElementById("modal-img").alt = receta.titulo;
+      document.getElementById("modal-meta").textContent = `${receta.etiqueta} · ${receta.tiempo} · ${receta.dificultad}`;
+      document.getElementById("modal-title").textContent = receta.titulo;
+      document.getElementById("modal-desc").textContent = receta.descripcion;
+
+      document.getElementById("modal-ingredients").innerHTML = receta.ingredientes
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+
+      document.getElementById("modal-steps").innerHTML = receta.pasos
+        .map((step) => `<li>${step}</li>`)
+        .join("");
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaActual = btn.dataset.filter;
+        renderRecetas();
+      });
+    });
+
+    buscador.addEventListener("input", renderRecetas);
+    modalClose.addEventListener("click", cerrarModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) cerrarModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModal();
+    });
+
+    // Boletín
+    const form = document.getElementById("newsletter-form");
+    const status = document.getElementById("form-status");
+    const emailInput = document.getElementById("email-input");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      status.textContent = `¡Gracias! Registramos "${emailInput.value}" como suscripción de demostración.`;
       form.reset();
     });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderRecetas();
+
+    // ==========================================
+    // BEAT SINTETIZADO (ESTILO RITORUKAI) + JUEGO
+    // ==========================================
+    class RitorukaiBeatEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timerId = null;
+        this.step = 0;
+        this.preset = "trap-dark";
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playKick(time) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(135, time);
+        osc.frequency.exponentialRampToValueAtTime(38, time + 0.18);
+
+        gain.gain.setValueAtTime(0.45, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(time);
+        osc.stop(time + 0.23);
+      }
+
+      playSnare(time) {
+        const bufferSize = this.ctx.sampleRate * 0.09;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.setValueAtTime(1100, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.2, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(time);
+      }
+
+      playHat(time, accent = false) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(accent ? 7600 : 6400, time);
+
+        gain.gain.setValueAtTime(accent ? 0.07 : 0.04, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.035);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(time);
+        osc.stop(time + 0.04);
+      }
+
+      playSynthNote(freq, time, duration = 0.22, type = "sawtooth", vol = 0.07) {
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, time);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1500, time);
+
+        gain.gain.setValueAtTime(vol, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + duration + 0.02);
+      }
+
+      tick() {
+        if (!this.isPlaying || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const s = this.step % 16;
+
+        // Patrón rítmico trap/synth sintetizado
+        const kicks = this.preset === "trap-dark"
+          ? [0, 7, 8, 14]
+          : [0, 3, 6, 8, 11, 14];
+        const snares = [4, 12];
+        const arpDark = [220, 0, 261.63, 293.66, 329.63, 0, 293.66, 261.63, 220, 0, 196, 220, 261.63, 0, 246.94, 220];
+        const arpBounce = [293.66, 349.23, 440, 0, 392, 440, 523.25, 440, 293.66, 349.23, 440, 587.33, 523.25, 440, 392, 349.23];
+
+        if (kicks.includes(s)) this.playKick(now);
+        if (snares.includes(s)) this.playSnare(now);
+        if (s % 2 === 0 || (this.preset === "trap-dark" && s === 15)) {
+          this.playHat(now, s === 14 || s === 15);
+        }
+
+        const notes = this.preset === "trap-dark" ? arpDark : arpBounce;
+        const freq = notes[s];
+        if (freq > 0) {
+          this.playSynthNote(
+            freq,
+            now,
+            this.preset === "trap-dark" ? 0.25 : 0.16,
+            this.preset === "trap-dark" ? "sawtooth" : "triangle",
+            this.preset === "trap-dark" ? 0.065 : 0.08
+          );
+        }
+
+        this.step++;
+      }
+
+      start() {
+        this.ensureContext();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.step = 0;
+        this.scheduleLoop();
+      }
+
+      scheduleLoop() {
+        clearInterval(this.timerId);
+        const bpm = this.preset === "trap-dark" ? 92 : 104;
+        const sixteenthMs = (60 / bpm / 4) * 1000;
+        this.tick();
+        this.timerId = setInterval(() => this.tick(), sixteenthMs);
+      }
+
+      setPreset(newPreset) {
+        this.preset = newPreset;
+        if (this.isPlaying) {
+          this.scheduleLoop();
+        }
+      }
+
+      stop() {
+        this.isPlaying = false;
+        clearInterval(this.timerId);
+      }
+    }
+
+    const beatEngine = new RitorukaiBeatEngine();
+    const musicToggleBtn = document.getElementById("music-toggle");
+    const beatPresetSelect = document.getElementById("beat-preset");
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (!beatEngine.isPlaying) {
+        beatEngine.start();
+        musicToggleBtn.textContent = "❚❚ Música ON";
+        musicToggleBtn.classList.add("playing");
+      } else {
+        beatEngine.stop();
+        musicToggleBtn.textContent = "▶ Música OFF";
+        musicToggleBtn.classList.remove("playing");
+      }
+    });
+
+    beatPresetSelect.addEventListener("change", (e) => {
+      beatEngine.setPreset(e.target.value);
+    });
+
+    // Juego Chef Rush
+    const canvas = document.getElementById("chef-game");
+    const gctx = canvas.getContext("2d");
+
+    const hudScore = document.getElementById("hud-score");
+    const hudBest = document.getElementById("hud-best");
+    const hudCombo = document.getElementById("hud-combo");
+    const hudLives = document.getElementById("hud-lives");
+    const btnStart = document.getElementById("btn-start-game");
+    const btnLeft = document.getElementById("btn-left");
+    const btnRight = document.getElementById("btn-right");
+
+    const goodItems = [
+      { label: "🍅", name: "Tomate", pts: 10 },
+      { label: "🥑", name: "Aguacate", pts: 15 },
+      { label: "🍋", name: "Limón", pts: 15 },
+      { label: "🌿", name: "Albahaca", pts: 20 },
+      { label: "🧀", name: "Queso", pts: 20 }
+    ];
+
+    let game = {
+      running: false,
+      gameOver: false,
+      lane: 1, // 0, 1, 2
+      score: 0,
+      best: Number(localStorage.getItem("chefRushBest") || 0),
+      combo: 1,
+      lives: 3,
+      items: [],
+      spawnTimer: 0,
+      speed: 2.8,
+      pulse: 0
+    };
+
+    hudBest.textContent = game.best;
+
+    function resetGame() {
+      game.running = true;
+      game.gameOver = false;
+      game.lane = 1;
+      game.score = 0;
+      game.combo = 1;
+      game.lives = 3;
+      game.items = [];
+      game.spawnTimer = 0;
+      game.speed = 2.8;
+      updateHud();
+    }
+
+    function updateHud() {
+      hudScore.textContent = game.score;
+      hudBest.textContent = game.best;
+      hudCombo.textContent = `x${game.combo}`;
+      hudLives.textContent = game.lives;
+    }
+
+    function spawnItem() {
+      const lane = Math.floor(Math.random() * 3);
+      const isBurned = Math.random() < 0.28;
+      if (isBurned) {
+        game.items.push({
+          lane,
+          y: -36,
+          bad: true,
+          label: "🔥",
+          name: "Quemado"
+        });
+      } else {
+        const picked = goodItems[Math.floor(Math.random() * goodItems.length)];
+        game.items.push({
+          lane,
+          y: -36,
+          bad: false,
+          label: picked.label,
+          name: picked.name,
+          pts: picked.pts
+        });
+      }
+    }
+
+    function moveLane(delta) {
+      if (!game.running) return;
+      game.lane = Math.max(0, Math.min(2, game.lane + delta));
+    }
+
+    btnStart.addEventListener("click", () => {
+      if (!beatEngine.isPlaying) {
+        beatEngine.start();
+        musicToggleBtn.textContent = "❚❚ Música ON";
+        musicToggleBtn.classList.add("playing");
+      }
+      resetGame();
+    });
+
+    btnLeft.addEventListener("click", () => moveLane(-1));
+    btnRight.addEventListener("click", () => moveLane(1));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
+        moveLane(-1);
+      } else if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
+        moveLane(1);
+      }
+    });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickedLane = Math.min(2, Math.max(0, Math.floor((clickX / rect.width) * 3)));
+      if (!game.running) {
+        resetGame();
+      }
+      game.lane = clickedLane;
+    });
+
+    function drawGame() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const laneW = w / 3;
+      game.pulse += beatEngine.isPlaying ? 0.14 : 0.04;
+
+      gctx.clearRect(0, 0, w, h);
+
+      // Fondo y carriles
+      for (let i = 0; i < 3; i++) {
+        gctx.fillStyle = i % 2 === 0 ? "#171310" : "#1c1714";
+        gctx.fillRect(i * laneW, 0, laneW, h);
+
+        if (i > 0) {
+          gctx.strokeStyle = "rgba(250, 247, 242, 0.08)";
+          gctx.lineWidth = 1;
+          gctx.beginPath();
+          gctx.moveTo(i * laneW, 0);
+          gctx.lineTo(i * laneW, h);
+          gctx.stroke();
+        }
+      }
+
+      // Actualizar y dibujar ingredientes
+      if (game.running) {
+        game.spawnTimer++;
+        const spawnEvery = Math.max(24, 52 - Math.floor(game.score / 120));
+        if (game.spawnTimer >= spawnEvery) {
+          game.spawnTimer = 0;
+          spawnItem();
+        }
+
+        game.speed = 2.8 + Math.min(4.5, game.score / 220);
+
+        for (let i = game.items.length - 1; i >= 0; i--) {
+          const item = game.items[i];
+          item.y += game.speed;
+
+          const panY = h - 76;
+          const hit = item.lane === game.lane && item.y >= panY - 26 && item.y <= panY + 24;
+
+          if (hit) {
+            if (item.bad) {
+              game.lives--;
+              game.combo = 1;
+              if (game.lives <= 0) {
+                game.lives = 0;
+                game.running = false;
+                game.gameOver = true;
+              }
+            } else {
+              game.score += item.pts * game.combo;
+              game.combo = Math.min(5, game.combo + 1);
+              if (game.score > game.best) {
+                game.best = game.score;
+                localStorage.setItem("chefRushBest", String(game.best));
+              }
+            }
+            updateHud();
+            game.items.splice(i, 1);
+            continue;
+          }
+
+          if (item.y > h + 30) {
+            if (!item.bad) {
+              game.combo = 1;
+              updateHud();
+            }
+            game.items.splice(i, 1);
+            continue;
+          }
+
+          gctx.font = "34px serif";
+          gctx.textAlign = "center";
+          gctx.textBaseline = "middle";
+          gctx.fillText(item.label, item.lane * laneW + laneW / 2, item.y);
+        }
+      }
+
+      // Sartén del chef
+      const panCenterX = game.lane * laneW + laneW / 2;
+      const panY = h - 62;
+      const bounce = Math.sin(game.pulse) * 3;
+
+      gctx.save();
+      gctx.translate(panCenterX, panY + bounce);
+
+      // Mango de la sartén
+      gctx.strokeStyle = "#78350f";
+      gctx.lineWidth = 8;
+      gctx.lineCap = "round";
+      gctx.beginPath();
+      gctx.moveTo(42, 0);
+      gctx.lineTo(76, -8);
+      gctx.stroke();
+
+      // Cuerpo de la sartén
+      gctx.fillStyle = "#292524";
+      gctx.strokeStyle = "#f59e0b";
+      gctx.lineWidth = 2.5;
+      gctx.beginPath();
+      gctx.ellipse(0, 0, 44, 16, 0, 0, Math.PI * 2);
+      gctx.fill();
+      gctx.stroke();
+
+      gctx.restore();
+
+      // Overlay de inicio o fin de partida
+      if (!game.running) {
+        gctx.fillStyle = "rgba(18, 15, 13, 0.78)";
+        gctx.fillRect(0, 0, w, h);
+
+        gctx.fillStyle = "#faf7f2";
+        gctx.textAlign = "center";
+        gctx.font = "bold 28px 'Playfair Display', Georgia, serif";
+        gctx.fillText(
+          game.gameOver ? "¡Se acabó el turno!" : "Chef Rush · Atrapa y cocina",
+          w / 2,
+          h / 2 - 22
+        );
+
+        gctx.fillStyle = "#d6cfc4";
+        gctx.font = "15px Inter, sans-serif";
+        gctx.fillText(
+          game.gameOver
+            ? `Puntaje final: ${game.score} · Toca o haz clic en "Iniciar / Reiniciar partida"`
+            : 'Atrapa ingredientes frescos (🍅 🥑 🍋 🌿 🧀) y esquiva 🔥 · Usa A/D, flechas o clic',
+          w / 2,
+          h / 2 + 14
+        );
+      }
+
+      requestAnimationFrame(drawGame);
+    }
+
+    drawGame();
   </script>
 </body>
 </html>
