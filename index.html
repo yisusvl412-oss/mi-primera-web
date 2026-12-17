@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabor &amp; Brasa | Cocina de Autor, Recetas y Juego</title>
-  <meta name="description" content="Recetas de cocina paso a paso, técnicas culinarias, menús de temporada y un minijuego con ritmo musical." />
+  <title>Sabor &amp; Brasa | 40 Recetas y Cocina Arcade</title>
+  <meta name="description" content="40 recetas de cocina paso a paso en 5 categorías y un juego arcade de cocina con ritmo musical." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #faf7f2;
@@ -166,7 +166,7 @@
       padding: 0.85rem 1.5rem;
       border-radius: 999px;
       font-size: 0.95rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease;
     }
@@ -282,7 +282,7 @@
 
     .section-head p {
       color: var(--muted);
-      max-width: 54ch;
+      max-width: 56ch;
       margin-top: 0.4rem;
     }
 
@@ -331,7 +331,7 @@
       border-radius: 999px;
       background: var(--surface);
       font-size: 0.9rem;
-      min-width: 240px;
+      min-width: 250px;
       outline: none;
     }
 
@@ -339,11 +339,17 @@
       border-color: var(--accent);
     }
 
+    .results-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
     /* Cuadrícula de recetas */
     .recipe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
     }
 
     .recipe-card {
@@ -363,7 +369,7 @@
 
     .recipe-img-wrap {
       position: relative;
-      height: 220px;
+      height: 205px;
       background: var(--surface-alt);
       overflow: hidden;
     }
@@ -379,19 +385,19 @@
 
     .tag {
       position: absolute;
-      top: 0.85rem;
-      left: 0.85rem;
-      background: rgba(255, 255, 255, 0.94);
+      top: 0.8rem;
+      left: 0.8rem;
+      background: rgba(255, 255, 255, 0.95);
       color: var(--text);
-      padding: 0.28rem 0.7rem;
+      padding: 0.25rem 0.68rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.03em;
     }
 
     .recipe-body {
-      padding: 1.35rem;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -399,21 +405,21 @@
 
     .recipe-meta {
       display: flex;
-      gap: 1rem;
-      font-size: 0.82rem;
+      gap: 0.75rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.45rem;
     }
 
     .recipe-body h3 {
-      font-size: 1.28rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
     }
 
     .recipe-body p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
       flex: 1;
     }
 
@@ -473,9 +479,9 @@
       color: rgba(248, 245, 240, 0.82);
     }
 
-    /* Minijuego con música */
+    /* Juego Arcade de Cocina */
     .game-section {
-      background: #141210;
+      background: #12100e;
       color: #faf7f2;
     }
 
@@ -484,11 +490,11 @@
     }
 
     .game-panel {
-      background: #1f1b18;
-      border: 1px solid #362f29;
+      background: #1b1714;
+      border: 1px solid #332b24;
       border-radius: 20px;
       padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .game-top {
@@ -497,41 +503,46 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .hud-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .hud-pill {
-      background: #2b2520;
-      border: 1px solid #3f362f;
-      padding: 0.45rem 0.9rem;
+      background: #28221d;
+      border: 1px solid #3c332b;
+      padding: 0.45rem 0.88rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
+    }
+
+    .hud-pill.fever {
+      border-color: #f59e0b;
+      color: #fbbf24;
     }
 
     .music-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
-      background: #2b2520;
-      border: 1px solid #3f362f;
-      padding: 0.5rem 0.9rem;
+      gap: 0.55rem;
+      background: #28221d;
+      border: 1px solid #3c332b;
+      padding: 0.45rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .music-bar select,
     .music-bar button {
-      background: #3d342c;
+      background: #382f27;
       color: #fff;
-      border: 1px solid #574a3e;
+      border: 1px solid #544639;
       border-radius: 999px;
       padding: 0.35rem 0.8rem;
       font-size: 0.82rem;
@@ -539,22 +550,39 @@
     }
 
     .music-bar button.playing {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: #d97706;
+      border-color: #f59e0b;
+      font-weight: 600;
+    }
+
+    .fever-meter-wrap {
+      height: 8px;
+      background: #28221d;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 1px solid #382f27;
+    }
+
+    .fever-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #fbbf24, #ef4444);
+      transition: width 0.12s linear;
     }
 
     .canvas-wrap {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid #362f29;
-      background: #120f0d;
+      border: 1px solid #332b24;
+      background: #0d0b09;
     }
 
-    canvas#chef-game {
+    canvas#kitchen-arcade {
       display: block;
       width: 100%;
-      height: 410px;
+      height: 430px;
       touch-action: none;
     }
 
@@ -569,30 +597,33 @@
 
     .lane-buttons {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
     .lane-btn {
-      background: #2b2520;
+      background: #28221d;
       color: #faf7f2;
-      border: 1px solid #4a3f35;
+      border: 1px solid #493d32;
       border-radius: 10px;
-      padding: 0.6rem 1rem;
-      font-size: 0.88rem;
+      padding: 0.62rem 1rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .lane-btn:active,
     .lane-btn:hover {
+      background: #382f27;
+    }
+
+    .lane-btn:active {
       background: var(--accent);
       border-color: var(--accent);
     }
 
     .game-note {
-      font-size: 0.82rem;
-      color: #b8afa4;
+      font-size: 0.8rem;
+      color: #b5aba0;
     }
 
     /* Newsletter */
@@ -774,8 +805,8 @@
         display: none;
       }
 
-      canvas#chef-game {
-        height: 350px;
+      canvas#kitchen-arcade {
+        height: 370px;
       }
     }
   </style>
@@ -786,7 +817,7 @@
     <div class="nav-wrap">
       <a href="#" class="brand">Sabor <span>&amp;</span> Brasa</a>
       <nav aria-label="Navegación principal">
-        <a href="#recetas">Recetas</a>
+        <a href="#recetas">40 Recetas</a>
         <a href="#tecnicas">Técnicas</a>
         <a href="#juego">Juego</a>
         <a href="#boletin" class="nav-cta">Suscribirse</a>
@@ -797,15 +828,15 @@
   <main>
     <section class="hero">
       <div>
-        <p class="eyebrow">Cocina de temporada · 12 recetas · Minijuego</p>
+        <p class="eyebrow">40 recetas · 5 categorías · Cocina arcade</p>
         <h1>El arte de cocinar <em>bien</em> con ingredientes honestos.</h1>
         <p>
-          Explora recetas de cocina internacional, desayunos, entradas, postres y bebidas,
-          y pon a prueba tus reflejos en nuestro minijuego con ritmo musical.
+          Un recetario completo con 40 preparaciones variadas entre platos fuertes, entradas,
+          desayunos, postres y bebidas, acompañado de un juego arcade con ritmo y efectos de sonido.
         </p>
         <div class="hero-actions">
-          <a href="#recetas" class="btn-primary">Explorar 12 recetas</a>
-          <a href="#juego" class="btn-outline">Jugar Chef Rush</a>
+          <a href="#recetas" class="btn-primary">Explorar las 40 recetas</a>
+          <a href="#juego" class="btn-outline">Ir al juego</a>
         </div>
       </div>
 
@@ -816,8 +847,8 @@
         />
         <div class="hero-badge">
           <div>
-            <strong>Nueva carta ampliada</strong>
-            <span>12 recetas + minijuego musical</span>
+            <strong>Carta de 40 recetas</strong>
+            <span>Filtrable por categoría o ingrediente</span>
           </div>
           <span>2026</span>
         </div>
@@ -827,16 +858,16 @@
     <div class="stats-bar">
       <div class="stats-inner">
         <div class="stat">
-          <strong>12</strong>
-          <span>Recetas variadas y probadas</span>
+          <strong>40</strong>
+          <span>Recetas paso a paso</span>
         </div>
         <div class="stat">
           <strong>5</strong>
-          <span>Categorías culinarias</span>
+          <span>Categorías completas</span>
         </div>
         <div class="stat">
-          <strong>100%</strong>
-          <span>Interactivo en tu navegador</span>
+          <strong>4 Carriles</strong>
+          <span>Modo arcade con racha y fuego</span>
         </div>
       </div>
     </div>
@@ -844,30 +875,31 @@
     <section id="recetas" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Recetario ampliado</p>
-          <h2>Variedad de cocina para todo el día</h2>
-          <p>Filtra por categoría o busca por plato o ingrediente para ver ingredientes y pasos.</p>
+          <p class="eyebrow">Gran recetario</p>
+          <h2>40 recetas para cada ocasión</h2>
+          <p>Filtra por tipo de platillo o busca un ingrediente para abrir la receta completa.</p>
         </div>
       </div>
 
       <div class="controls">
         <div class="filters" role="group" aria-label="Filtrar recetas por categoría">
-          <button class="filter-btn active" data-filter="todas">Todas (12)</button>
-          <button class="filter-btn" data-filter="principales">Platos fuertes</button>
-          <button class="filter-btn" data-filter="entradas">Entradas</button>
-          <button class="filter-btn" data-filter="desayunos">Desayunos</button>
-          <button class="filter-btn" data-filter="postres">Postres</button>
-          <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+          <button class="filter-btn active" data-filter="todas">Todas (40)</button>
+          <button class="filter-btn" data-filter="principales">Platos fuertes (8)</button>
+          <button class="filter-btn" data-filter="entradas">Entradas (8)</button>
+          <button class="filter-btn" data-filter="desayunos">Desayunos (8)</button>
+          <button class="filter-btn" data-filter="postres">Postres (8)</button>
+          <button class="filter-btn" data-filter="bebidas">Bebidas (8)</button>
         </div>
         <input
           type="search"
           id="buscador"
           class="search-input"
-          placeholder="Buscar receta o ingrediente..."
-          aria-label="Buscar receta o ingrediente"
+          placeholder="Buscar plato o ingrediente..."
+          aria-label="Buscar plato o ingrediente"
         />
       </div>
 
+      <p id="results-meta" class="results-meta"></p>
       <div id="grid-recetas" class="recipe-grid"></div>
     </section>
 
@@ -905,11 +937,12 @@
       <div class="section">
         <div class="section-head">
           <div>
-            <p class="eyebrow" style="color: #f0c27b;">Minijuego + Beat</p>
-            <h2>Chef Rush: atrapa ingredientes frescos</h2>
+            <p class="eyebrow" style="color: #f0c27b;">Arcade de cocina</p>
+            <h2>Fuego en la Cocina: 4 carriles, racha y ritmo</h2>
             <p>
-              Mueve tu sartén por los 3 carriles para atrapar ingredientes buenos y sumar combo;
-              evita los ingredientes quemados. Incluye beat sintetizado original inspirado en el estilo Ritorukai.
+              Desliza tu sartén entre 4 carriles (teclas 1–4, flechas o clic/toque), atrapa ingredientes
+              frescos y dorados (⭐) para llenar la barra de FUEGO (x2 puntos), y esquiva las piezas quemadas (🔥)
+              o las bombas de humo (💣).
             </p>
           </div>
         </div>
@@ -921,30 +954,40 @@
               <div class="hud-pill">Récord: <strong id="hud-best">0</strong></div>
               <div class="hud-pill">Combo: <strong id="hud-combo">x1</strong></div>
               <div class="hud-pill">Vidas: <strong id="hud-lives">3</strong></div>
+              <div class="hud-pill fever" id="hud-fever">Fuego: 0%</div>
             </div>
 
             <div class="music-bar">
-              <span>Beat estilo Ritorukai:</span>
+              <span>Beat &amp; SFX:</span>
               <select id="beat-preset" aria-label="Elegir beat musical">
-                <option value="trap-dark">Beat 1 · Trap Nocturno (92 BPM)</option>
-                <option value="synth-bounce">Beat 2 · Synth Bounce (104 BPM)</option>
+                <option value="late-night">Ritmo 1 · Late Night Trap (94 BPM)</option>
+                <option value="club-synth">Ritmo 2 · Synth &amp; Bass (112 BPM)</option>
+                <option value="chill-pulse">Ritmo 3 · Lo-Fi Pulse (84 BPM)</option>
               </select>
-              <button id="music-toggle" type="button">▶ Música OFF</button>
+              <button id="music-toggle" type="button">▶ Activar audio</button>
             </div>
           </div>
 
+          <div class="fever-meter-wrap" aria-hidden="true">
+            <div id="fever-fill" class="fever-meter-fill"></div>
+          </div>
+
           <div class="canvas-wrap">
-            <canvas id="chef-game" width="900" height="410"></canvas>
+            <canvas id="kitchen-arcade" width="960" height="430"></canvas>
           </div>
 
           <div class="game-controls-row">
             <div class="lane-buttons">
-              <button type="button" class="lane-btn" id="btn-left">◀ Izquierda (A / ←)</button>
-              <button type="button" class="lane-btn" id="btn-right">Derecha (D / →) ▶</button>
-              <button type="button" class="btn-primary" id="btn-start-game">Iniciar / Reiniciar partida</button>
+              <button type="button" class="lane-btn" id="btn-left">◀ Mover izq (← / A)</button>
+              <button type="button" class="lane-btn" id="btn-right">Mover der (→ / D)</button>
+              <button type="button" class="lane-btn" data-lane="0">Carril 1</button>
+              <button type="button" class="lane-btn" data-lane="1">Carril 2</button>
+              <button type="button" class="lane-btn" data-lane="2">Carril 3</button>
+              <button type="button" class="lane-btn" data-lane="3">Carril 4</button>
+              <button type="button" class="btn-primary" id="btn-start-game">Jugar / Reiniciar</button>
             </div>
             <p class="game-note">
-              También puedes tocar o hacer clic sobre los carriles del juego. (Beat sintetizado original en Web Audio API).
+              Si dejas caer un ingrediente fresco sin atraparlo, tu combo vuelve a x1.
             </p>
           </div>
         </div>
@@ -973,7 +1016,7 @@
   <footer>
     <div class="footer-inner">
       <div class="brand">Sabor <span>&amp;</span> Brasa</div>
-      <p>&copy; <span id="year"></span> Sabor &amp; Brasa. Hecho con pasión por la buena cocina.</p>
+      <p>&copy; <span id="year"></span> Sabor &amp; Brasa. 40 recetas y cocina arcade.</p>
     </div>
   </footer>
 
@@ -1004,6 +1047,7 @@
 
   <script>
     const recetas = [
+      // ===================== PLATOS FUERTES (8) =====================
       {
         id: 1,
         titulo: "Pasta cremosa al limón y albahaca",
@@ -1013,21 +1057,8 @@
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
         descripcion: "Salsa sedosa hecha con el agua de cocción, mantequilla, parmesano y ralladura de limón.",
-        ingredientes: [
-          "250 g de pasta larga (fetuccini o espagueti)",
-          "1 limón grande (ralladura y jugo)",
-          "60 g de queso parmesano recién rallado",
-          "40 g de mantequilla sin sal",
-          "1 diente de ajo laminado",
-          "Hojas de albahaca fresca, sal y pimienta"
-        ],
-        pasos: [
-          "Cuece la pasta en agua abundante con sal hasta que esté al dente. Reserva una taza del agua de cocción.",
-          "En una sartén amplia derrite la mantequilla a fuego bajo y dora suavemente el ajo con la ralladura de limón.",
-          "Pasa la pasta directamente a la sartén con media taza del agua caliente y mezcla con energía.",
-          "Retira del fuego, añade el parmesano poco a poco y el jugo de limón hasta formar una crema brillante.",
-          "Sirve al momento con albahaca fresca y pimienta negra recién molida."
-        ]
+        ingredientes: ["250 g de pasta larga", "1 limón grande", "60 g de queso parmesano", "40 g de mantequilla", "1 diente de ajo", "Albahaca fresca, sal y pimienta"],
+        pasos: ["Cuece la pasta al dente y guarda una taza del agua.", "Dora suavemente el ajo y la ralladura en mantequilla.", "Mezcla la pasta con un poco de agua de cocción, parmesano y jugo de limón.", "Sirve con albahaca fresca y pimienta."]
       },
       {
         id: 2,
@@ -1037,21 +1068,9 @@
         tiempo: "20 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Contraste perfecto entre pescado jugoso con costra especiada y salsa fresca de mango y chile.",
-        ingredientes: [
-          "400 g de lomo de salmón en cubos",
-          "1 mango maduro en cuadritos",
-          "1/2 cebolla morada picada fina",
-          "1 cucharadita de páprika y comino",
-          "Tortillas de maíz calientes",
-          "Cilantro, jugo de limón y sal"
-        ],
-        pasos: [
-          "Mezcla el mango, la cebolla, el cilantro, sal y jugo de limón para hacer una salsa fresca.",
-          "Sazona los cubos de salmón con sal, pimienta, páprika y comino.",
-          "Sella el salmón en sartén bien caliente con un hilo de aceite durante 2 minutos por lado.",
-          "Arma los tacos en tortillas calientes y corona con la salsa de mango."
-        ]
+        descripcion: "Salmón especiado jugoso acompañado de pico de mango fresco, cebolla morada y cilantro.",
+        ingredientes: ["400 g de salmón en cubos", "1 mango maduro", "1/2 cebolla morada", "Páprika y comino", "Tortillas de maíz", "Cilantro, limón y sal"],
+        pasos: ["Prepara la salsa con mango en cubos, cebolla, cilantro, limón y sal.", "Condimenta el salmón con especias y sal.", "Sella en sartén caliente 2 minutos por lado.", "Sirve en tortillas calientes con la salsa de mango."]
       },
       {
         id: 3,
@@ -1061,21 +1080,9 @@
         tiempo: "40 min",
         dificultad: "Media",
         imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Caldo aromático de jengibre, ajo y soya con fideos, setas salteadas y huevo de yema cremosa.",
-        ingredientes: [
-          "200 g de fideos para ramen",
-          "900 ml de caldo de pollo o verduras",
-          "2 huevos, 3 cdas de salsa de soya y 1 cda de mirin",
-          "150 g de setas shiitake o champiñones",
-          "1 trozo de jengibre fresco y 2 dientes de ajo",
-          "Cebollín picado y aceite de ajonjolí"
-        ],
-        pasos: [
-          "Cuece los huevos 6 minutos y medio en agua hirviendo, pásalos a agua helada, pela y marina en soya y mirin.",
-          "Sofrie el ajo y el jengibre rallado con un poco de aceite, vierte el caldo y deja hervir suavemente 15 minutos.",
-          "Saltea las setas en otra sartén y cuece los fideos aparte.",
-          "Sirve los fideos en un tazón con el caldo caliente, las setas, el huevo partido a la mitad y cebollín."
-        ]
+        descripcion: "Caldo aromático de jengibre y ajo con fideos, setas salteadas y huevo marinado.",
+        ingredientes: ["200 g de fideos de ramen", "900 ml de caldo", "2 huevos, soya y mirin", "150 g de setas", "Jengibre y ajo", "Cebollín y aceite de ajonjolí"],
+        pasos: ["Cuece los huevos 6.5 min, enfría, pela y marina en soya y mirin.", "Hierve el caldo con ajo y jengibre 15 minutos.", "Saltea las setas y cuece los fideos.", "Arma el tazón con caldo, fideos, setas, huevo y cebollín."]
       },
       {
         id: 4,
@@ -1085,204 +1092,454 @@
         tiempo: "30 min",
         dificultad: "Media",
         imagen: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Guiso cremoso y perfumado con leche de coco, pimiento, espinaca y arroz jazmín.",
-        ingredientes: [
-          "450 g de pechuga o muslo de pollo en trozos",
-          "400 ml de leche de coco",
-          "2 cucharadas de pasta de curry verde",
-          "1 pimiento rojo en tiras y 1 taza de espinaca",
-          "Arroz cocido para acompañar",
-          "Lima fresca y cilantro"
-        ],
-        pasos: [
-          "Tuesta ligeramente la pasta de curry en una sartén con un chorrito de aceite durante 1 minuto.",
-          "Agrega el pollo y séllalo por todos lados.",
-          "Vierte la leche de coco y el pimiento, cocina a fuego medio 12 minutos hasta que el pollo esté tierno.",
-          "Incorpora la espinaca y un toque de jugo de lima al final; sirve sobre arroz caliente."
-        ]
+        descripcion: "Guiso cremoso con leche de coco, curry verde, pimiento rojo, espinaca y arroz.",
+        ingredientes: ["450 g de pollo en trozos", "400 ml de leche de coco", "2 cdas de pasta de curry verde", "1 pimiento rojo", "1 taza de espinaca", "Arroz cocido y lima"],
+        pasos: ["Tuesta brevemente la pasta de curry con aceite.", "Sella el pollo y añade leche de coco y pimiento.", "Cocina a fuego medio hasta que el pollo esté tierno.", "Agrega espinaca y lima; sirve con arroz."]
       },
       {
         id: 5,
+        titulo: "Pollo al limón y romero al sartén",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "28 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Pechugas o muslos dorados con piel crujiente, ajo machacado, romero y jugo de limón.",
+        ingredientes: ["4 piezas de pollo", "2 dientes de ajo", "2 ramitas de romero", "1 limón", "Aceite de oliva, sal y pimienta"],
+        pasos: ["Salpimienta el pollo y dóralo en sartén con aceite de oliva.", "Incorpora ajos aplastados y romero.", "Agrega jugo de limón y un chorrito de caldo o agua para glasear.", "Termina de cocer y sirve bañando con la salsa."]
+      },
+      {
+        id: 6,
+        titulo: "Risotto de champiñones y parmesano",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "35 min",
+        dificultad: "Media",
+        imagen: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Arroz arbóreo cremoso cocinado poco a poco con caldo caliente, champiñones y mantequilla.",
+        ingredientes: ["250 g de arroz arbóreo", "250 g de champiñones", "800 ml de caldo caliente", "1/2 cebolla picada", "50 g de parmesano", "30 g de mantequilla"],
+        pasos: ["Dora los champiñones y resérvalos; sofríe la cebolla.", "Tuesta el arroz 1 minuto y agrega caldo caliente cucharón a cucharón.", "Remueve con frecuencia hasta que el arroz esté cremoso y al dente.", "Integra los hongos, mantequilla y parmesano fuera del fuego."]
+      },
+      {
+        id: 7,
+        titulo: "Bowl de res salteada con brócoli",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "22 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Tiras de res selladas con salsa de soya, ajo, jengibre y brócoli tierno sobre arroz.",
+        ingredientes: ["350 g de res en tiras", "2 tazas de brócoli en ramilletes", "3 cdas de salsa de soya", "1 cda de miel", "Ajo y jengibre", "Arroz blanco y ajonjolí"],
+        pasos: ["Mezcla soya, miel, ajo y jengibre.", "Saltea el brócoli 3 minutos y retira.", "Sella la res a fuego alto, regresa el brócoli y vierte la salsa.", "Espesa 1 minuto y sirve sobre arroz con ajonjolí."]
+      },
+      {
+        id: 8,
+        titulo: "Pescado al horno con costra de hierbas",
+        categoria: "principales",
+        etiqueta: "Plato fuerte",
+        tiempo: "25 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Filetes de pescado jugosos cubiertos con pan molido tostado, perejil, ajo y aceite de oliva.",
+        ingredientes: ["4 filetes de pescado blanco", "1/2 taza de pan molido", "Perejil picado", "1 diente de ajo rallado", "2 cdas de aceite de oliva", "Limón y sal"],
+        pasos: ["Mezcla pan molido, perejil, ajo, aceite de oliva y sal.", "Coloca los filetes en una fuente engrasada y cúbrelos con la mezcla.", "Hornea a 200 °C durante 12 a 15 minutos según el grosor.", "Sirve con gajos de limón."]
+      },
+
+      // ===================== ENTRADAS (8) =====================
+      {
+        id: 9,
         titulo: "Bruschetta de tomate asado y burrata",
         categoria: "entradas",
         etiqueta: "Entrada",
         tiempo: "18 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Pan rústico crujiente con tomates cherry caramelizados, ajo suave y burrata cremosa.",
-        ingredientes: [
-          "4 rebanadas gruesas de pan de masa madre",
-          "250 g de tomates cherry",
-          "1 bola de burrata fresca",
-          "Aceite de oliva extra virgen",
-          "Orégano seco, sal en escamas y albahaca"
-        ],
-        pasos: [
-          "Saltea o rostiza los tomates cherry con aceite de oliva, sal y orégano hasta que revienten ligeramente.",
-          "Tuesta las rebanadas de pan en sartén o plancha hasta que queden doradas y crujientes.",
-          "Reparte la burrata abierta sobre cada pan, añade los tomates tibios y termina con albahaca y aceite de oliva."
-        ]
+        descripcion: "Pan crujiente con tomates cherry caramelizados, burrata cremosa y albahaca fresca.",
+        ingredientes: ["4 rebanadas de pan de masa madre", "250 g de tomates cherry", "1 bola de burrata", "Aceite de oliva", "Orégano, sal y albahaca"],
+        pasos: ["Saltea los tomates cherry con aceite, sal y orégano hasta ablandar.", "Tuesta las rebanadas de pan hasta dorar.", "Coloca la burrata encima, añade los tomates y termina con albahaca."]
       },
       {
-        id: 6,
+        id: 10,
         titulo: "Ensalada tibia de hongos y aderezo cítrico",
         categoria: "entradas",
         etiqueta: "Entrada",
         tiempo: "20 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Mezcla de hojas verdes, champiñones dorados al tomillo, nuez tostada y vinagreta ligera.",
-        ingredientes: [
-          "250 g de champiñones o portobellos rebanados",
-          "150 g de mix de lechugas o espinaca",
-          "40 g de nueces troceadas",
-          "2 cdas de aceite de oliva y 1 cda de vinagre balsámico",
-          "1 cdita de mostaza Dijon y miel"
-        ],
-        pasos: [
-          "Dora los hongos en sartén caliente sin amontonarlos para que no suelten agua.",
-          "Emulsiona el aceite, vinagre, mostaza, miel, sal y pimienta en un frasco pequeño.",
-          "Sirve los hongos tibios sobre las hojas verdes, añade las nueces tostadas y baña con la vinagreta."
-        ]
+        descripcion: "Hojas verdes frescas con champiñones dorados, nueces troceadas y vinagreta de mostaza y miel.",
+        ingredientes: ["250 g de champiñones", "150 g de hojas verdes", "40 g de nueces", "Aceite de oliva y vinagre", "Mostaza Dijon y miel"],
+        pasos: ["Dora los champiñones en sartén caliente sin amontonar.", "Bate aceite, vinagre, mostaza, miel, sal y pimienta.", "Mezcla las hojas verdes con los hongos tibios, nueces y aderezo."]
       },
       {
-        id: 7,
+        id: 11,
         titulo: "Ceviche fresco de camarón y cítricos",
         categoria: "entradas",
         etiqueta: "Entrada",
         tiempo: "22 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Camarones cocidos al punto con jugo de limón y naranja, pepino crujiente, aguacate y cilantro.",
-        ingredientes: [
-          "350 g de camarón limpio y cocido",
-          "Jugo de 5 limones y 1/2 naranja",
-          "1/2 pepino sin semillas en cubos",
-          "1/4 de cebolla morada fileteada",
-          "1 aguacate en cubos, cilantro y sal"
-        ],
-        pasos: [
-          "Mezcla los camarones con el jugo de limón y naranja, sal y pimienta durante 10 minutos en refrigeración.",
-          "Agrega el pepino, la cebolla morada y el cilantro picado.",
-          "Incorpora el aguacate con cuidado justo antes de servir acompañado de tostadas."
-        ]
+        descripcion: "Camarones curtidos en jugo de limón y naranja con pepino, cebolla morada, aguacate y cilantro.",
+        ingredientes: ["350 g de camarón cocido", "Jugo de 5 limones y 1/2 naranja", "1/2 pepino en cubos", "1/4 de cebolla morada", "1 aguacate y cilantro"],
+        pasos: ["Mezcla el camarón con los jugos cítricos, sal y pimienta por 10 min.", "Añade pepino, cebolla morada y cilantro.", "Incorpora el aguacate al final y acompaña con tostadas."]
       },
       {
-        id: 8,
+        id: 12,
+        titulo: "Guacamole tradicional con pico de gallo",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "12 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Aguacate machacado con textura rústica, jitomate, cebolla, chile verde, cilantro y limón.",
+        ingredientes: ["3 aguacates maduros", "1 jitomate picado", "1/4 de cebolla", "Chile verde al gusto", "Cilantro, limón y sal"],
+        pasos: ["Machaca los aguacates dejando trozos pequeños.", "Integra jitomate, cebolla, chile y cilantro picados.", "Sazona con jugo de limón y sal al gusto."]
+      },
+      {
+        id: 13,
+        titulo: "Crema suave de calabaza y jengibre",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "30 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Sopa aterciopelada de calabaza rostizada con un toque cálido de jengibre y semillas tostadas.",
+        ingredientes: ["600 g de calabaza en cubos", "1 papa pequeña", "1 trozo de jengibre", "600 ml de caldo", "Aceite de oliva y semillas"],
+        pasos: ["Sofrie la calabaza, papa y jengibre con un poco de aceite.", "Cubre con caldo y cuece 20 minutos hasta suavizar.", "Licúa hasta lograr una textura lisa y rectifica sazón."]
+      },
+      {
+        id: 14,
+        titulo: "Carpaccio de calabacín con limón y queso",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "12 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Láminas finas de calabacín marinadas con aceite de oliva, limón, almendras y queso curado.",
+        ingredientes: ["2 calabacines firmes", "3 cdas de aceite de oliva", "Jugo de 1 limón", "30 g de queso curado", "Almendras fileteadas"],
+        pasos: ["Corta el calabacín en láminas muy delgadas.", "Acomódalas en un plato y rocía con aceite de oliva y limón.", "Agrega sal, láminas de queso y almendras tostadas."]
+      },
+      {
+        id: 15,
+        titulo: "Papitas gajo especiadas al horno",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "32 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Gajos de papa dorados por fuera y suaves por dentro con ajo en polvo, páprika y orégano.",
+        ingredientes: ["500 g de papas", "2 cdas de aceite", "1 cdita de páprika", "1/2 cdita de ajo en polvo", "Orégano y sal"],
+        pasos: ["Corta las papas en gajos y sécalas bien.", "Mézclalas con aceite, páprika, ajo en polvo, orégano y sal.", "Hornea a 210 °C unos 25-30 minutos volteando a la mitad."]
+      },
+      {
+        id: 16,
+        titulo: "Hummus cremoso con aceite de oliva",
+        categoria: "entradas",
+        etiqueta: "Entrada",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Puré suave de garbanzos con tahini, limón, ajo y un chorrito de aceite de oliva extra virgen.",
+        ingredientes: ["1 taza de garbanzos cocidos", "2 cdas de tahini", "Jugo de 1 limón", "1 diente de ajo pequeño", "Aceite de oliva y páprika"],
+        pasos: ["Licúa o procesa garbanzos, tahini, limón, ajo y sal.", "Añade agua fría o hielo poco a poco hasta lograr cremosidad.", "Sirve con aceite de oliva y una pizca de páprika."]
+      },
+
+      // ===================== DESAYUNOS (8) =====================
+      {
+        id: 17,
         titulo: "Tostadas de aguacate, huevo poché y sésamo",
         categoria: "desayunos",
         etiqueta: "Desayuno",
         tiempo: "15 min",
         dificultad: "Media",
         imagen: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Desayuno nutritivo y rápido con pan tostado, aguacate machacado con limón y huevo de yema líquida.",
-        ingredientes: [
-          "2 rebanadas de pan integral o de masa madre",
-          "1 aguacate maduro",
-          "2 huevos frescos",
-          "1 cucharadita de semillas de ajonjolí",
-          "Jugo de medio limón, sal y hojuelas de chile"
-        ],
-        pasos: [
-          "Machaca el aguacate con unas gotas de limón, sal y pimienta; unta sobre el pan tostado.",
-          "Escalfa los huevos en agua caliente a punto de hervor suave durante 3 minutos y retira con espumadera.",
-          "Coloca un huevo sobre cada tostada y espolvorea ajonjolí y hojuelas de chile."
-        ]
+        descripcion: "Pan tostado con aguacate sazonado, huevo escalfado de yema tierna y semillas de ajonjolí.",
+        ingredientes: ["2 rebanadas de pan", "1 aguacate maduro", "2 huevos", "Ajonjolí", "Limón, sal y chile en hojuelas"],
+        pasos: ["Machaca el aguacate con limón, sal y pimienta y unta en el pan.", "Escalfa los huevos 3 minutos en agua caliente sin hervir fuerte.", "Colócalos sobre el pan y espolvorea ajonjolí y chile."]
       },
       {
-        id: 9,
+        id: 18,
         titulo: "Hot cakes esponjosos de avena y plátano",
         categoria: "desayunos",
         etiqueta: "Desayuno",
         tiempo: "20 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Suaves por dentro y dorados por fuera, endulzados naturalmente con plátano maduro y canela.",
-        ingredientes: [
-          "1 plátano maduro",
-          "1 taza de hojuelas de avena",
-          "1 huevo y 1/3 de taza de leche",
-          "1 cucharadita de polvo para hornear y 1/2 de canela",
-          "Frutos rojos y miel al gusto para servir"
-        ],
-        pasos: [
-          "Licúa la avena, el plátano, el huevo, la leche, el polvo para hornear y la canela hasta obtener una mezcla homogénea.",
-          "Calienta una sartén antiadherente a fuego medio-bajo con una pizca de mantequilla o aceite.",
-          "Vierte porciones pequeñas, cocina hasta ver burbujas en la superficie y voltea 1 minuto más."
-        ]
+        descripcion: "Panqueques suaves endulzados naturalmente con plátano maduro y un toque de canela.",
+        ingredientes: ["1 plátano maduro", "1 taza de avena", "1 huevo y 1/3 taza de leche", "Polvo para hornear y canela", "Frutos rojos y miel"],
+        pasos: ["Licúa avena, plátano, huevo, leche, polvo de hornear y canela.", "Cocina porciones en sartén antiadherente a fuego medio-bajo.", "Voltea cuando salgan burbujas y dora 1 minuto más."]
       },
       {
-        id: 10,
+        id: 19,
+        titulo: "Huevos revueltos cremosos con cebollín",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Huevos cocidos a fuego suave con mantequilla para lograr una textura sedosa y sin resecar.",
+        ingredientes: ["3 huevos", "20 g de mantequilla", "1 cda de crema o leche", "Cebollín picado", "Sal y pimienta"],
+        pasos: ["Bate los huevos con una pizca de sal y pimienta.", "Derrite la mantequilla a fuego bajo y vierte los huevos.", "Remueve suavemente con espátula retirando del fuego justo antes de cuajar del todo.", "Termina con crema y cebollín."]
+      },
+      {
+        id: 20,
+        titulo: "Bowl de yogurt griego, granola y frutos",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "8 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Desayuno fresco con yogurt espeso, granola crujiente, fresas, plátano y un hilo de miel.",
+        ingredientes: ["1 taza de yogurt griego natural", "1/2 taza de granola", "Fresas y plátano en rodajas", "1 cda de miel o semillas de chía"],
+        pasos: ["Sirve el yogurt griego en un tazón.", "Acomoda la fruta fresca y la granola encima.", "Finaliza con miel o semillas de chía."]
+      },
+      {
+        id: 21,
+        titulo: "Chilaquiles verdes con queso fresco",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "22 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Totopos crujientes bañados en salsa verde caliente con cebolla, cilantro, crema y queso.",
+        ingredientes: ["Totopos de maíz", "1.5 tazas de salsa verde", "Queso fresco desmoronado", "Cebolla en aros y cilantro", "Crema al gusto"],
+        pasos: ["Calienta la salsa verde en una sartén.", "Incorpora los totopos y mezcla suavemente para que conserven textura.", "Sirve con queso, crema, cebolla y cilantro."]
+      },
+      {
+        id: 22,
+        titulo: "Avena nocturna con manzana y canela",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Lista desde la noche anterior con avena, leche o bebida vegetal, manzana picada y canela.",
+        ingredientes: ["1/2 taza de avena", "1/2 taza de leche", "1/2 manzana en cubos", "1/2 cdita de canela", "1 cdita de miel o maple"],
+        pasos: ["Mezcla avena, leche, canela y endulzante en un frasco.", "Agrega la mayor parte de la manzana.", "Refrigera toda la noche y corona con manzana fresca al servir."]
+      },
+      {
+        id: 23,
+        titulo: "Omelette de espinacas y queso",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "12 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1528207776546-366ca77887d4?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Tortilla de huevo tierna rellena de espinacas salteadas y queso fundido.",
+        ingredientes: ["3 huevos", "1 taza de espinacas", "40 g de queso rallado", "1 cdita de aceite o mantequilla", "Sal y pimienta"],
+        pasos: ["Saltea brevemente las espinacas y reserva.", "Bate los huevos con sal y pimienta y viértelos en sartén caliente.", "Cuando casi cuaje, agrega queso y espinacas en la mitad y dobla."]
+      },
+      {
+        id: 24,
+        titulo: "Pan francés dorado con canela y fruta",
+        categoria: "desayunos",
+        etiqueta: "Desayuno",
+        tiempo: "18 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Rebanadas de pan pasadas por mezcla de huevo, leche, vainilla y canela, doradas a la sartén.",
+        ingredientes: ["3 rebanadas de pan grueso", "1 huevo", "1/3 taza de leche", "1/2 cdita de canela y vainilla", "Mantequilla y fruta"],
+        pasos: ["Bate huevo, leche, canela y vainilla en un plato hondo.", "Sumerge cada rebanada unos segundos por lado.", "Dora en sartén con mantequilla hasta que quede dorada y sirve con fruta."]
+      },
+
+      // ===================== POSTRES (8) =====================
+      {
+        id: 25,
         titulo: "Tarta vasca de queso horneada",
         categoria: "postres",
         etiqueta: "Postre",
         tiempo: "45 min",
         dificultad: "Media",
         imagen: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Exterior caramelizado intenso y centro ultra cremoso con solo cinco ingredientes básicos.",
-        ingredientes: [
-          "500 g de queso crema a temperatura ambiente",
-          "170 g de azúcar",
-          "3 huevos grandes",
-          "250 ml de crema para batir",
-          "15 g de harina de trigo y 1 pizca de sal"
-        ],
-        pasos: [
-          "Precalienta el horno a 210 °C y forra un molde redondo con papel encerado.",
-          "Bate el queso crema con el azúcar hasta integrar sin grumos. Añade los huevos uno a uno.",
-          "Incorpora la crema, la sal y la harina tamizada mezclando suavemente.",
-          "Hornea de 30 a 35 minutos hasta que la superficie esté bien dorada y el centro aún tiemble ligeramente.",
-          "Deja enfriar a temperatura ambiente antes de refrigerar y desmoldar."
-        ]
+        descripcion: "Corteza tostada con sabor acaramelado e interior ultra cremoso.",
+        ingredientes: ["500 g de queso crema", "170 g de azúcar", "3 huevos", "250 ml de crema para batir", "15 g de harina y sal"],
+        pasos: ["Bate queso crema con azúcar; añade huevos uno a uno.", "Incorpora crema, sal y harina tamizada.", "Hornea a 210 °C unos 30-35 min hasta dorar arriba y temblar al centro.", "Enfría antes de desmoldar."]
       },
       {
-        id: 11,
+        id: 26,
         titulo: "Mousse intenso de chocolate oscuro",
         categoria: "postres",
         etiqueta: "Postre",
         tiempo: "15 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Textura aireada y sabor profundo a cacao, ideal para servir en copas con un toque de sal de mar.",
-        ingredientes: [
-          "180 g de chocolate oscuro (70% cacao)",
-          "3 huevos separados (claras y yemas)",
-          "2 cdas de azúcar",
-          "150 ml de crema para batir fría",
-          "Una pizca de sal en escamas"
-        ],
-        pasos: [
-          "Derrite el chocolate a baño María y deja templar ligeramente antes de mezclar con las yemas.",
-          "Bate la crema hasta que forme picos suaves e intégrala con movimientos envolventes.",
-          "Bate las claras con el azúcar a punto de nieve e incorpóralas suavemente para mantener el aire.",
-          "Reparte en copas, refrigera al menos 2 horas y termina con una pizca de sal en escamas."
-        ]
+        descripcion: "Postre aireado y profundo en cacao con un toque sutil de sal en escamas.",
+        ingredientes: ["180 g de chocolate 70% cacao", "3 huevos separados", "2 cdas de azúcar", "150 ml de crema fría", "Sal en escamas"],
+        pasos: ["Derrite el chocolate y mézclalo con las yemas tibias.", "Integra crema batida suave y luego claras a punto de nieve con azúcar.", "Refrigera al menos 2 horas y termina con sal en escamas."]
       },
       {
-        id: 12,
+        id: 27,
+        titulo: "Brownies húmedos de chocolate y nuez",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "35 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Centro denso y fudgy con costra fina brillante y trozos de nuez tostada.",
+        ingredientes: ["150 g de chocolate oscuro", "110 g de mantequilla", "140 g de azúcar", "2 huevos", "60 g de harina y nueces"],
+        pasos: ["Derrite chocolate con mantequilla y deja entibiar.", "Mezcla con azúcar, huevos, harina y nueces sin sobrebatir.", "Hornea a 180 °C unos 22-25 minutos hasta que el centro quede húmedo."]
+      },
+      {
+        id: 28,
+        titulo: "Manzanas caramelizadas a la canela",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "16 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1568571780733-61869382d100?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Láminas de manzana tiernas en salsa de mantequilla, azúcar mascabado y canela.",
+        ingredientes: ["3 manzanas en gajos", "25 g de mantequilla", "2 cdas de azúcar mascabado", "1 cdita de canela", "Vainilla"],
+        pasos: ["Derrite mantequilla en sartén con azúcar y canela.", "Agrega las manzanas y cocina a fuego medio hasta que estén suaves y glaseadas.", "Sirve tibias solas o sobre helado o yogurt."]
+      },
+      {
+        id: 29,
+        titulo: "Galletas clásicas con chispas de chocolate",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "25 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Bordes ligeramente dorados, centro suave y abundantes chispas de chocolate.",
+        ingredientes: ["115 g de mantequilla suave", "120 g de azúcar (mitad morena)", "1 huevo y vainilla", "160 g de harina, 1/2 cdita bicarbonato y sal", "130 g de chispas de chocolate"],
+        pasos: ["Acrema la mantequilla con los azúcares, huevo y vainilla.", "Incorpora harina, bicarbonato y sal; al final añade las chispas.", "Forma bolitas y hornea a 180 °C unos 10-12 minutos."]
+      },
+      {
+        id: 30,
+        titulo: "Fresas con crema batida y vainilla",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Clásico rápido y fresco con fresas jugosas, crema ligeramente endulzada y extracto de vainilla.",
+        ingredientes: ["300 g de fresas limpias", "200 ml de crema para batir fría", "2 cdas de azúcar glass", "1 cdita de vainilla"],
+        pasos: ["Corta las fresas en mitades o rebanadas.", "Bate la crema fría con azúcar glass y vainilla hasta lograr picos suaves.", "Sirve las fresas acompañadas de la crema."]
+      },
+      {
+        id: 31,
+        titulo: "Pudín de chía con mango y coco",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "12 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Textura cremosa hidratada en leche de coco con mango dulce y coco rallado.",
+        ingredientes: ["4 cdas de semillas de chía", "1 taza de leche de coco", "1/2 mango en cubos", "1 cdita de miel", "Coco rallado"],
+        pasos: ["Mezcla chía, leche de coco y miel; reposa 10 min y vuelve a remover.", "Refrigera al menos 2 horas hasta espesar.", "Corona con mango y coco rallado."]
+      },
+      {
+        id: 32,
+        titulo: "Copa de cítricos y menta fresca",
+        categoria: "postres",
+        etiqueta: "Postre",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Postre ligero con gajos de naranja y mandarina, ralladura cítrica, miel y hojas de menta.",
+        ingredientes: ["3 naranjas o mandarinas", "1 cda de miel", "Menta fresca picada", "Pistachos picados opcionales"],
+        pasos: ["Pela y separa los gajos de cítricos sin piel blanca.", "Mezcla suavemente con miel y menta fresca.", "Sirve frío con pistachos si lo deseas."]
+      },
+
+      // ===================== BEBIDAS (8) =====================
+      {
+        id: 33,
         titulo: "Limonada refrescante de menta y jengibre",
         categoria: "bebidas",
         etiqueta: "Bebida",
         tiempo: "10 min",
         dificultad: "Fácil",
         imagen: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Bebida fría y chispeante con limón recién exprimido, hojas de menta fresca y un toque picante de jengibre.",
-        ingredientes: [
-          "4 limones (jugo recién exprimido)",
-          "750 ml de agua fría o agua mineral con gas",
-          "15 hojas de menta fresca",
-          "1 cucharadita de jengibre fresco rallado",
-          "2 a 3 cucharadas de azúcar o miel al gusto y hielo"
-        ],
-        pasos: [
-          "Machaca suavemente la menta con el azúcar y el jengibre en el fondo de una jarra para liberar aromas.",
-          "Añade el jugo de limón y revuelve hasta disolver el azúcar.",
-          "Agrega el agua fría y abundante hielo; decora con rodajas de limón y menta."
-        ]
+        descripcion: "Bebida fría y chispeante con limón recién exprimido, menta fresca y toque de jengibre.",
+        ingredientes: ["4 limones", "750 ml de agua fría o mineral", "15 hojas de menta", "1 cdita de jengibre rallado", "Azúcar o miel y hielo"],
+        pasos: ["Machaca suavemente la menta con azúcar o miel y jengibre.", "Agrega el jugo de limón y mezcla hasta disolver.", "Añade agua fría y hielo al gusto."]
+      },
+      {
+        id: 34,
+        titulo: "Café helado cremoso con vainilla",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "6 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Café frío servido sobre hielo con leche, un toque de vainilla y espuma ligera.",
+        ingredientes: ["1 taza de café concentrado frío", "1/2 taza de leche", "1/2 cdita de vainilla", "Endulzante al gusto", "Hielo"],
+        pasos: ["Llena un vaso con abundante hielo.", "Vierte el café frío y la vainilla.", "Agrega la leche y endulzante al gusto y mezcla."]
+      },
+      {
+        id: 35,
+        titulo: "Smoothie verde de piña, espinaca y limón",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "7 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Batido frutal y refrescante donde la piña dulce equilibra la espinaca fresca y un toque cítrico.",
+        ingredientes: ["1 taza de piña en trozos", "1 taza de espinaca fresca", "1/2 plátano o pepino", "Jugo de 1/2 limón", "Agua o hielo"],
+        pasos: ["Coloca todos los ingredientes en la licuadora.", "Licúa a velocidad alta hasta obtener una mezcla uniforme.", "Sirve de inmediato bien frío."]
+      },
+      {
+        id: 36,
+        titulo: "Agua fresca de pepino, limón y chía",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Bebida hidratante y ligera con pepino licuado, limón, un toque de endulzante y semillas de chía.",
+        ingredientes: ["1 pepino mediano", "Jugo de 2 limones", "1 litro de agua", "1 cda de semillas de chía", "Endulzante y hielo"],
+        pasos: ["Licúa el pepino con un poco de agua y cuela si prefieres.", "Mezcla con el resto del agua, jugo de limón y endulzante.", "Agrega las semillas de chía y hielo y reposa 5 minutos."]
+      },
+      {
+        id: 37,
+        titulo: "Chocolate caliente especiado con canela",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "10 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Bebida cálida y reconfortante con leche, chocolate troceado, rama o polvo de canela y vainilla.",
+        ingredientes: ["2 tazas de leche", "70 g de chocolate oscuro o de mesa", "1/2 cdita de canela", "1/2 cdita de vainilla"],
+        pasos: ["Calienta la leche con canela a fuego medio sin que hierva fuerte.", "Baja el fuego, añade el chocolate picado y mueve hasta disolver.", "Agrega vainilla y sirve caliente."]
+      },
+      {
+        id: 38,
+        titulo: "Té helado de durazno y limón",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "12 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Infusión fría aromática con duraznos maduros, té negro o verde y un toque de limón.",
+        ingredientes: ["2 bolsitas o 2 cdtas de té", "2 tazas de agua", "1 durazno maduro", "Un chorrito de jugo de limón", "Hielo"],
+        pasos: ["Prepara la infusión de té en agua caliente y deja enfriar.", "Licúa el durazno con un poco de té y mezcla todo.", "Sirve sobre hielo con jugo de limón."]
+      },
+      {
+        id: 39,
+        titulo: "Batido cremoso de fresa y plátano",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "6 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Batido espeso y frutal preparado con fresas, plátano maduro y leche fría.",
+        ingredientes: ["1 taza de fresas", "1 plátano maduro", "1 taza de leche fría", "Hielo al gusto"],
+        pasos: ["Agrega fresas, plátano, leche y hielo a la licuadora.", "Licúa hasta lograr una textura suave y cremosa.", "Sirve en vaso alto."]
+      },
+      {
+        id: 40,
+        titulo: "Infusión cítrica de romero y naranja",
+        categoria: "bebidas",
+        etiqueta: "Bebida",
+        tiempo: "8 min",
+        dificultad: "Fácil",
+        imagen: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+        descripcion: "Bebida aromática con jugo y rodajas de naranja, romero fresco y agua mineral fría.",
+        ingredientes: ["2 naranjas", "1 ramita de romero fresco", "500 ml de agua mineral fría", "Hielo"],
+        pasos: ["Exprime una naranja y corta la otra en rodajas.", "Frota suavemente el romero entre las manos para soltar aroma.", "Mezcla jugo, agua mineral, hielo, rodajas de naranja y romero."]
       }
     ];
 
     const grid = document.getElementById("grid-recetas");
+    const resultsMeta = document.getElementById("results-meta");
     const filterButtons = document.querySelectorAll(".filter-btn");
     const buscador = document.getElementById("buscador");
 
@@ -1302,6 +1559,8 @@
           r.ingredientes.some((i) => i.toLowerCase().includes(texto));
         return coincideCat && coincideTexto;
       });
+
+      resultsMeta.textContent = `Mostrando ${filtradas.length} de ${recetas.length} recetas`;
 
       if (filtradas.length === 0) {
         grid.innerHTML = `<p style="color: var(--muted);">No encontramos recetas con ese filtro. Prueba otra palabra clave.</p>`;
@@ -1395,15 +1654,15 @@
     renderRecetas();
 
     // ==========================================
-    // BEAT SINTETIZADO (ESTILO RITORUKAI) + JUEGO
+    // SECUENCIADOR DE RITMO + SFX (WEB AUDIO API)
     // ==========================================
-    class RitorukaiBeatEngine {
+    class KitchenAudioEngine {
       constructor() {
         this.ctx = null;
         this.isPlaying = false;
         this.timerId = null;
         this.step = 0;
-        this.preset = "trap-dark";
+        this.preset = "late-night";
       }
 
       ensureContext() {
@@ -1420,77 +1679,131 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(135, time);
-        osc.frequency.exponentialRampToValueAtTime(38, time + 0.18);
-
+        osc.frequency.setValueAtTime(140, time);
+        osc.frequency.exponentialRampToValueAtTime(36, time + 0.17);
         gain.gain.setValueAtTime(0.45, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
-
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.21);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(time);
-        osc.stop(time + 0.23);
+        osc.stop(time + 0.22);
       }
 
       playSnare(time) {
-        const bufferSize = this.ctx.sampleRate * 0.09;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
+        const len = Math.floor(this.ctx.sampleRate * 0.1);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
 
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = "highpass";
-        filter.frequency.setValueAtTime(1100, time);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(1250, time);
 
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.2, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
+        gain.gain.setValueAtTime(0.22, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
 
-        noise.connect(filter);
-        filter.connect(gain);
+        src.connect(hp);
+        hp.connect(gain);
         gain.connect(this.ctx.destination);
-        noise.start(time);
+        src.start(time);
       }
 
-      playHat(time, accent = false) {
+      playHat(time, vol = 0.05) {
+        const len = Math.floor(this.ctx.sampleRate * 0.035);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(7500, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(vol, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.035);
+
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start(time);
+      }
+
+      playBass(freq, time, dur = 0.24) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const lp = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, time);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(420, time);
+        gain.gain.setValueAtTime(0.09, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(lp);
+        lp.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+      }
+
+      playLead(freq, time, dur = 0.18) {
+        if (!freq) return;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(accent ? 7600 : 6400, time);
-
-        gain.gain.setValueAtTime(accent ? 0.07 : 0.04, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.035);
-
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.07, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(time);
-        osc.stop(time + 0.04);
+        osc.stop(time + dur + 0.02);
       }
 
-      playSynthNote(freq, time, duration = 0.22, type = "sawtooth", vol = 0.07) {
+      playSfx(kind) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
 
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, time);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1500, time);
-
-        gain.gain.setValueAtTime(vol, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-
-        osc.start(time);
-        osc.stop(time + duration + 0.02);
+        if (kind === "catch") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else if (kind === "star") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (kind === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.exponentialRampToValueAtTime(65, now + 0.22);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
       }
 
       tick() {
@@ -1498,31 +1811,36 @@
         const now = this.ctx.currentTime;
         const s = this.step % 16;
 
-        // Patrón rítmico trap/synth sintetizado
-        const kicks = this.preset === "trap-dark"
-          ? [0, 7, 8, 14]
-          : [0, 3, 6, 8, 11, 14];
-        const snares = [4, 12];
-        const arpDark = [220, 0, 261.63, 293.66, 329.63, 0, 293.66, 261.63, 220, 0, 196, 220, 261.63, 0, 246.94, 220];
-        const arpBounce = [293.66, 349.23, 440, 0, 392, 440, 523.25, 440, 293.66, 349.23, 440, 587.33, 523.25, 440, 392, 349.23];
+        const patterns = {
+          "late-night": {
+            bpm: 94,
+            kicks: [0, 6, 8, 13],
+            snares: [4, 12],
+            bass: [73.42, 0, 0, 87.31, 0, 0, 65.41, 0, 73.42, 0, 98, 0, 87.31, 0, 65.41, 0],
+            lead: [293.66, 0, 349.23, 392, 0, 349.23, 293.66, 0, 261.63, 0, 293.66, 349.23, 329.63, 0, 293.66, 0]
+          },
+          "club-synth": {
+            bpm: 112,
+            kicks: [0, 4, 8, 12, 14],
+            snares: [4, 12],
+            bass: [82.41, 82.41, 0, 98, 82.41, 0, 110, 0, 82.41, 82.41, 0, 123.47, 110, 0, 98, 0],
+            lead: [329.63, 392, 440, 0, 392, 440, 493.88, 0, 329.63, 392, 440, 587.33, 493.88, 440, 392, 0]
+          },
+          "chill-pulse": {
+            bpm: 84,
+            kicks: [0, 7, 10],
+            snares: [4, 12],
+            bass: [65.41, 0, 0, 0, 73.42, 0, 0, 0, 87.31, 0, 0, 0, 73.42, 0, 65.41, 0],
+            lead: [261.63, 0, 0, 329.63, 0, 0, 293.66, 0, 349.23, 0, 0, 329.63, 0, 293.66, 261.63, 0]
+          }
+        };
 
-        if (kicks.includes(s)) this.playKick(now);
-        if (snares.includes(s)) this.playSnare(now);
-        if (s % 2 === 0 || (this.preset === "trap-dark" && s === 15)) {
-          this.playHat(now, s === 14 || s === 15);
-        }
-
-        const notes = this.preset === "trap-dark" ? arpDark : arpBounce;
-        const freq = notes[s];
-        if (freq > 0) {
-          this.playSynthNote(
-            freq,
-            now,
-            this.preset === "trap-dark" ? 0.25 : 0.16,
-            this.preset === "trap-dark" ? "sawtooth" : "triangle",
-            this.preset === "trap-dark" ? 0.065 : 0.08
-          );
-        }
+        const p = patterns[this.preset];
+        if (p.kicks.includes(s)) this.playKick(now);
+        if (p.snares.includes(s)) this.playSnare(now);
+        this.playHat(now, s % 2 === 0 ? 0.05 : 0.03);
+        this.playBass(p.bass[s], now);
+        this.playLead(p.lead[s], now);
 
         this.step++;
       }
@@ -1532,22 +1850,20 @@
         if (this.isPlaying) return;
         this.isPlaying = true;
         this.step = 0;
-        this.scheduleLoop();
+        this.schedule();
       }
 
-      scheduleLoop() {
+      schedule() {
         clearInterval(this.timerId);
-        const bpm = this.preset === "trap-dark" ? 92 : 104;
-        const sixteenthMs = (60 / bpm / 4) * 1000;
+        const bpmMap = { "late-night": 94, "club-synth": 112, "chill-pulse": 84 };
+        const ms = (60 / bpmMap[this.preset] / 4) * 1000;
         this.tick();
-        this.timerId = setInterval(() => this.tick(), sixteenthMs);
+        this.timerId = setInterval(() => this.tick(), ms);
       }
 
-      setPreset(newPreset) {
-        this.preset = newPreset;
-        if (this.isPlaying) {
-          this.scheduleLoop();
-        }
+      setPreset(val) {
+        this.preset = val;
+        if (this.isPlaying) this.schedule();
       }
 
       stop() {
@@ -1556,277 +1872,378 @@
       }
     }
 
-    const beatEngine = new RitorukaiBeatEngine();
-    const musicToggleBtn = document.getElementById("music-toggle");
-    const beatPresetSelect = document.getElementById("beat-preset");
+    const audioEngine = new KitchenAudioEngine();
+    const musicBtn = document.getElementById("music-toggle");
+    const beatSelect = document.getElementById("beat-preset");
 
-    musicToggleBtn.addEventListener("click", () => {
-      if (!beatEngine.isPlaying) {
-        beatEngine.start();
-        musicToggleBtn.textContent = "❚❚ Música ON";
-        musicToggleBtn.classList.add("playing");
+    musicBtn.addEventListener("click", () => {
+      if (!audioEngine.isPlaying) {
+        audioEngine.start();
+        musicBtn.textContent = "❚❚ Audio ON";
+        musicBtn.classList.add("playing");
       } else {
-        beatEngine.stop();
-        musicToggleBtn.textContent = "▶ Música OFF";
-        musicToggleBtn.classList.remove("playing");
+        audioEngine.stop();
+        musicBtn.textContent = "▶ Activar audio";
+        musicBtn.classList.remove("playing");
       }
     });
 
-    beatPresetSelect.addEventListener("change", (e) => {
-      beatEngine.setPreset(e.target.value);
+    beatSelect.addEventListener("change", (e) => {
+      audioEngine.setPreset(e.target.value);
     });
 
-    // Juego Chef Rush
-    const canvas = document.getElementById("chef-game");
-    const gctx = canvas.getContext("2d");
+    // ==========================================
+    // JUEGO ARCADE DE COCINA (4 CARRILES)
+    // ==========================================
+    const canvas = document.getElementById("kitchen-arcade");
+    const ctx = canvas.getContext("2d");
 
     const hudScore = document.getElementById("hud-score");
     const hudBest = document.getElementById("hud-best");
     const hudCombo = document.getElementById("hud-combo");
     const hudLives = document.getElementById("hud-lives");
-    const btnStart = document.getElementById("btn-start-game");
-    const btnLeft = document.getElementById("btn-left");
-    const btnRight = document.getElementById("btn-right");
+    const hudFever = document.getElementById("hud-fever");
+    const feverFill = document.getElementById("fever-fill");
 
-    const goodItems = [
-      { label: "🍅", name: "Tomate", pts: 10 },
-      { label: "🥑", name: "Aguacate", pts: 15 },
-      { label: "🍋", name: "Limón", pts: 15 },
-      { label: "🌿", name: "Albahaca", pts: 20 },
-      { label: "🧀", name: "Queso", pts: 20 }
+    const goodPool = [
+      { emoji: "🍅", pts: 15, color: "#ef4444" },
+      { emoji: "🥑", pts: 20, color: "#22c55e" },
+      { emoji: "🍋", pts: 20, color: "#eab308" },
+      { emoji: "🍄", pts: 25, color: "#d97706" },
+      { emoji: "🧀", pts: 25, color: "#facc15" }
     ];
 
-    let game = {
+    const state = {
       running: false,
       gameOver: false,
-      lane: 1, // 0, 1, 2
+      lane: 1, // 0..3
+      panX: 0,
       score: 0,
-      best: Number(localStorage.getItem("chefRushBest") || 0),
+      best: Number(localStorage.getItem("saborBrasaBest") || 0),
       combo: 1,
       lives: 3,
+      fever: 0, // 0..100
+      feverActive: false,
+      feverTimer: 0,
       items: [],
-      spawnTimer: 0,
-      speed: 2.8,
-      pulse: 0
+      particles: [],
+      popups: [],
+      spawnCooldown: 0,
+      flashBad: 0
     };
 
-    hudBest.textContent = game.best;
+    hudBest.textContent = state.best;
 
-    function resetGame() {
-      game.running = true;
-      game.gameOver = false;
-      game.lane = 1;
-      game.score = 0;
-      game.combo = 1;
-      game.lives = 3;
-      game.items = [];
-      game.spawnTimer = 0;
-      game.speed = 2.8;
-      updateHud();
+    function laneCenterX(laneIndex) {
+      const laneW = canvas.width / 4;
+      return laneIndex * laneW + laneW / 2;
     }
 
     function updateHud() {
-      hudScore.textContent = game.score;
-      hudBest.textContent = game.best;
-      hudCombo.textContent = `x${game.combo}`;
-      hudLives.textContent = game.lives;
+      hudScore.textContent = state.score;
+      hudBest.textContent = state.best;
+      hudCombo.textContent = `x${state.combo}`;
+      hudLives.textContent = state.lives;
+      hudFever.textContent = state.feverActive ? "FUEGO x2 ACTIVO" : `Fuego: ${Math.floor(state.fever)}%`;
+      feverFill.style.width = `${state.feverActive ? 100 : state.fever}%`;
     }
 
-    function spawnItem() {
-      const lane = Math.floor(Math.random() * 3);
-      const isBurned = Math.random() < 0.28;
-      if (isBurned) {
-        game.items.push({
-          lane,
-          y: -36,
-          bad: true,
-          label: "🔥",
-          name: "Quemado"
+    function resetArcade() {
+      state.running = true;
+      state.gameOver = false;
+      state.lane = 1;
+      state.panX = laneCenterX(1);
+      state.score = 0;
+      state.combo = 1;
+      state.lives = 3;
+      state.fever = 0;
+      state.feverActive = false;
+      state.feverTimer = 0;
+      state.items = [];
+      state.particles = [];
+      state.popups = [];
+      state.spawnCooldown = 12;
+      state.flashBad = 0;
+      updateHud();
+    }
+
+    state.panX = laneCenterX(1);
+
+    function addBurst(x, y, color, text) {
+      for (let i = 0; i < 12; i++) {
+        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+        const speed = 1.8 + Math.random() * 3.2;
+        state.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          life: 28,
+          maxLife: 28,
+          color
         });
+      }
+      if (text) {
+        state.popups.push({ x, y: y - 10, text, life: 36 });
+      }
+    }
+
+    function spawnArcadeItem() {
+      const lane = Math.floor(Math.random() * 4);
+      const roll = Math.random();
+      const baseSpeed = 3.1 + Math.min(4.6, state.score / 320);
+
+      if (roll < 0.14) {
+        state.items.push({ lane, y: -32, speed: baseSpeed * 1.05, kind: "star", emoji: "⭐", color: "#fbbf24", pts: 50 });
+      } else if (roll < 0.34) {
+        const badEmoji = Math.random() < 0.55 ? "🔥" : "💣";
+        state.items.push({ lane, y: -32, speed: baseSpeed * 1.02, kind: "bad", emoji: badEmoji, color: "#ef4444", pts: 0 });
       } else {
-        const picked = goodItems[Math.floor(Math.random() * goodItems.length)];
-        game.items.push({
-          lane,
-          y: -36,
-          bad: false,
-          label: picked.label,
-          name: picked.name,
-          pts: picked.pts
-        });
+        const g = goodPool[Math.floor(Math.random() * goodPool.length)];
+        state.items.push({ lane, y: -32, speed: baseSpeed, kind: "good", emoji: g.emoji, color: g.color, pts: g.pts });
       }
     }
 
-    function moveLane(delta) {
-      if (!game.running) return;
-      game.lane = Math.max(0, Math.min(2, game.lane + delta));
+    function setLane(targetLane) {
+      state.lane = Math.max(0, Math.min(3, targetLane));
     }
 
-    btnStart.addEventListener("click", () => {
-      if (!beatEngine.isPlaying) {
-        beatEngine.start();
-        musicToggleBtn.textContent = "❚❚ Música ON";
-        musicToggleBtn.classList.add("playing");
+    function shiftLane(delta) {
+      if (!state.running) return;
+      setLane(state.lane + delta);
+    }
+
+    document.getElementById("btn-start-game").addEventListener("click", () => {
+      if (!audioEngine.isPlaying) {
+        audioEngine.start();
+        musicBtn.textContent = "❚❚ Audio ON";
+        musicBtn.classList.add("playing");
       }
-      resetGame();
+      resetArcade();
     });
 
-    btnLeft.addEventListener("click", () => moveLane(-1));
-    btnRight.addEventListener("click", () => moveLane(1));
+    document.getElementById("btn-left").addEventListener("click", () => shiftLane(-1));
+    document.getElementById("btn-right").addEventListener("click", () => shiftLane(1));
+
+    document.querySelectorAll(".lane-btn[data-lane]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!state.running) resetArcade();
+        setLane(Number(btn.dataset.lane));
+      });
+    });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
-        moveLane(-1);
-      } else if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
-        moveLane(1);
+      if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") shiftLane(-1);
+      if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") shiftLane(1);
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        if (!state.running) return;
+        setLane(Number(e.key) - 1);
       }
     });
 
     canvas.addEventListener("pointerdown", (e) => {
       const rect = canvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickedLane = Math.min(2, Math.max(0, Math.floor((clickX / rect.width) * 3)));
-      if (!game.running) {
-        resetGame();
-      }
-      game.lane = clickedLane;
+      const x = e.clientX - rect.left;
+      const clicked = Math.min(3, Math.max(0, Math.floor((x / rect.width) * 4)));
+      if (!state.running) resetArcade();
+      setLane(clicked);
     });
 
-    function drawGame() {
+    function loopArcade() {
       const w = canvas.width;
       const h = canvas.height;
-      const laneW = w / 3;
-      game.pulse += beatEngine.isPlaying ? 0.14 : 0.04;
+      const laneW = w / 4;
+      const panY = h - 66;
 
-      gctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
-      // Fondo y carriles
-      for (let i = 0; i < 3; i++) {
-        gctx.fillStyle = i % 2 === 0 ? "#171310" : "#1c1714";
-        gctx.fillRect(i * laneW, 0, laneW, h);
+      // Carriles
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = i === state.lane && state.running ? "#1e1712" : i % 2 === 0 ? "#120f0d" : "#161210";
+        ctx.fillRect(i * laneW, 0, laneW, h);
 
         if (i > 0) {
-          gctx.strokeStyle = "rgba(250, 247, 242, 0.08)";
-          gctx.lineWidth = 1;
-          gctx.beginPath();
-          gctx.moveTo(i * laneW, 0);
-          gctx.lineTo(i * laneW, h);
-          gctx.stroke();
+          ctx.strokeStyle = "rgba(250, 247, 242, 0.07)";
+          ctx.beginPath();
+          ctx.moveTo(i * laneW, 0);
+          ctx.lineTo(i * laneW, h);
+          ctx.stroke();
         }
+
+        // Número de carril arriba
+        ctx.fillStyle = "rgba(250, 247, 242, 0.22)";
+        ctx.font = "600 12px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`CARRIL ${i + 1}`, i * laneW + laneW / 2, 22);
       }
 
-      // Actualizar y dibujar ingredientes
-      if (game.running) {
-        game.spawnTimer++;
-        const spawnEvery = Math.max(24, 52 - Math.floor(game.score / 120));
-        if (game.spawnTimer >= spawnEvery) {
-          game.spawnTimer = 0;
-          spawnItem();
+      if (state.flashBad > 0) {
+        ctx.fillStyle = `rgba(239, 68, 68, ${state.flashBad * 0.025})`;
+        ctx.fillRect(0, 0, w, h);
+        state.flashBad--;
+      }
+
+      // Movimiento suave de sartén
+      const desiredX = laneCenterX(state.lane);
+      state.panX += (desiredX - state.panX) * 0.28;
+
+      if (state.running) {
+        if (state.feverActive) {
+          state.feverTimer--;
+          state.fever = Math.max(0, (state.feverTimer / 360) * 100);
+          if (state.feverTimer <= 0) {
+            state.feverActive = false;
+            state.fever = 0;
+          }
+          updateHud();
         }
 
-        game.speed = 2.8 + Math.min(4.5, game.score / 220);
+        state.spawnCooldown--;
+        if (state.spawnCooldown <= 0) {
+          spawnArcadeItem();
+          const minGap = state.feverActive ? 16 : 22;
+          const baseGap = Math.max(minGap, 44 - Math.floor(state.score / 180));
+          state.spawnCooldown = baseGap + Math.floor(Math.random() * 10);
+        }
 
-        for (let i = game.items.length - 1; i >= 0; i--) {
-          const item = game.items[i];
-          item.y += game.speed;
+        for (let i = state.items.length - 1; i >= 0; i--) {
+          const item = state.items[i];
+          item.y += item.speed;
+          const ix = laneCenterX(item.lane);
 
-          const panY = h - 76;
-          const hit = item.lane === game.lane && item.y >= panY - 26 && item.y <= panY + 24;
-
-          if (hit) {
-            if (item.bad) {
-              game.lives--;
-              game.combo = 1;
-              if (game.lives <= 0) {
-                game.lives = 0;
-                game.running = false;
-                game.gameOver = true;
+          const caught = item.lane === state.lane && item.y >= panY - 26 && item.y <= panY + 22;
+          if (caught) {
+            if (item.kind === "bad") {
+              state.lives--;
+              state.combo = 1;
+              state.fever = 0;
+              state.feverActive = false;
+              state.flashBad = 10;
+              audioEngine.playSfx("bad");
+              addBurst(ix, panY, "#ef4444", "¡-1 VIDA!");
+              if (state.lives <= 0) {
+                state.lives = 0;
+                state.running = false;
+                state.gameOver = true;
               }
             } else {
-              game.score += item.pts * game.combo;
-              game.combo = Math.min(5, game.combo + 1);
-              if (game.score > game.best) {
-                game.best = game.score;
-                localStorage.setItem("chefRushBest", String(game.best));
+              const mult = state.feverActive ? state.combo * 2 : state.combo;
+              const gained = item.pts * mult;
+              state.score += gained;
+              state.combo = Math.min(6, state.combo + 1);
+              if (!state.feverActive) {
+                state.fever = Math.min(100, state.fever + (item.kind === "star" ? 35 : 14));
+                if (state.fever >= 100) {
+                  state.feverActive = true;
+                  state.feverTimer = 360; // ~6 segundos a 60fps
+                }
               }
+              if (state.score > state.best) {
+                state.best = state.score;
+                localStorage.setItem("saborBrasaBest", String(state.best));
+              }
+              audioEngine.playSfx(item.kind === "star" ? "star" : "catch");
+              addBurst(ix, panY, item.color, `+${gained}`);
             }
             updateHud();
-            game.items.splice(i, 1);
+            state.items.splice(i, 1);
             continue;
           }
 
           if (item.y > h + 30) {
-            if (!item.bad) {
-              game.combo = 1;
+            if (item.kind !== "bad") {
+              state.combo = 1;
               updateHud();
             }
-            game.items.splice(i, 1);
+            state.items.splice(i, 1);
             continue;
           }
 
-          gctx.font = "34px serif";
-          gctx.textAlign = "center";
-          gctx.textBaseline = "middle";
-          gctx.fillText(item.label, item.lane * laneW + laneW / 2, item.y);
+          ctx.font = "34px serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(item.emoji, ix, item.y);
         }
       }
 
-      // Sartén del chef
-      const panCenterX = game.lane * laneW + laneW / 2;
-      const panY = h - 62;
-      const bounce = Math.sin(game.pulse) * 3;
+      // Dibujar sartén
+      ctx.save();
+      ctx.translate(state.panX, panY);
+      ctx.strokeStyle = "#78350f";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(40, 0);
+      ctx.lineTo(74, -8);
+      ctx.stroke();
 
-      gctx.save();
-      gctx.translate(panCenterX, panY + bounce);
+      ctx.fillStyle = "#292524";
+      ctx.strokeStyle = state.feverActive ? "#fbbf24" : "#f59e0b";
+      ctx.lineWidth = state.feverActive ? 3.5 : 2.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 44, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
 
-      // Mango de la sartén
-      gctx.strokeStyle = "#78350f";
-      gctx.lineWidth = 8;
-      gctx.lineCap = "round";
-      gctx.beginPath();
-      gctx.moveTo(42, 0);
-      gctx.lineTo(76, -8);
-      gctx.stroke();
+      // Partículas
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
 
-      // Cuerpo de la sartén
-      gctx.fillStyle = "#292524";
-      gctx.strokeStyle = "#f59e0b";
-      gctx.lineWidth = 2.5;
-      gctx.beginPath();
-      gctx.ellipse(0, 0, 44, 16, 0, 0, Math.PI * 2);
-      gctx.fill();
-      gctx.stroke();
+      // Textos flotantes de puntos
+      for (let i = state.popups.length - 1; i >= 0; i--) {
+        const pop = state.popups[i];
+        pop.y -= 1.1;
+        pop.life--;
+        ctx.globalAlpha = Math.max(0, pop.life / 36);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "700 15px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.globalAlpha = 1;
+        if (pop.life <= 0) state.popups.splice(i, 1);
+      }
 
-      gctx.restore();
+      if (!state.running) {
+        ctx.fillStyle = "rgba(13, 11, 9, 0.82)";
+        ctx.fillRect(0, 0, w, h);
 
-      // Overlay de inicio o fin de partida
-      if (!game.running) {
-        gctx.fillStyle = "rgba(18, 15, 13, 0.78)";
-        gctx.fillRect(0, 0, w, h);
-
-        gctx.fillStyle = "#faf7f2";
-        gctx.textAlign = "center";
-        gctx.font = "bold 28px 'Playfair Display', Georgia, serif";
-        gctx.fillText(
-          game.gameOver ? "¡Se acabó el turno!" : "Chef Rush · Atrapa y cocina",
+        ctx.fillStyle = "#faf7f2";
+        ctx.textAlign = "center";
+        ctx.font = "bold 28px 'Playfair Display', Georgia, serif";
+        ctx.fillText(
+          state.gameOver ? "¡Turno terminado!" : "Fuego en la Cocina · 4 Carriles",
           w / 2,
           h / 2 - 22
         );
 
-        gctx.fillStyle = "#d6cfc4";
-        gctx.font = "15px Inter, sans-serif";
-        gctx.fillText(
-          game.gameOver
-            ? `Puntaje final: ${game.score} · Toca o haz clic en "Iniciar / Reiniciar partida"`
-            : 'Atrapa ingredientes frescos (🍅 🥑 🍋 🌿 🧀) y esquiva 🔥 · Usa A/D, flechas o clic',
+        ctx.fillStyle = "#d6cfc4";
+        ctx.font = "15px Inter, sans-serif";
+        ctx.fillText(
+          state.gameOver
+            ? `Puntaje: ${state.score} · Récord: ${state.best} · Clic o botón para jugar de nuevo`
+            : "Atrapa frescos y ⭐, esquiva 🔥 y 💣 · Usa flechas, A/D, 1–4 o toca un carril",
           w / 2,
           h / 2 + 14
         );
       }
 
-      requestAnimationFrame(drawGame);
+      requestAnimationFrame(loopArcade);
     }
 
-    drawGame();
+    loopArcade();
   </script>
 </body>
 </html>
